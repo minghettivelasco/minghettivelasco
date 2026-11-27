@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateTotal = () => {
     const people = Number(peopleSelect.value);
     const lessons = Math.max(1, Number(lessonsInput.value) || 1);
-    totalOutput.textContent = `CHF ${perLessonPrice[people] * lessons}`;
+    totalOutput.textContent = `CHF ${perLessonPrice[people] * lessons}.–`;
   };
   peopleSelect.addEventListener('change', updateTotal);
   lessonsInput.addEventListener('input', updateTotal);
@@ -24,12 +24,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const total = perLessonPrice[people] * lessons;
     const lines = [
       'Bestellung Geschenkgutschein', '',
-      `Käufer: ${data.get('first-name')} ${data.get('last-name')}`,
+      `Käufer: ${data.get('buyer-first-name')} ${data.get('buyer-last-name')}`,
       `E-Mail: ${data.get('email')}`,
+      `Beschenkte Person: ${data.get('recipient-first-name')} ${data.get('recipient-last-name')}`,
       `Anzahl Personen pro Lektion: ${people}`,
       `Anzahl Lektionen à 30 Minuten: ${lessons}`,
-      `Gesamtbetrag: CHF ${total}`,
-      '', 'Zahlung per Banküberweisung; Rechnung und Bankdaten werden per E-Mail erwartet.'
+      `Gesamtpreis: CHF ${total}.–`,
+      '', 'Zahlung per Banküberweisung; Rechnung und Bankdaten werden per E-Mail erwartet.',
+      'Bitte Gutschein-Nr. intern vergeben; diese wird nicht durch das Formular erstellt.'
     ];
     status.textContent = 'Dein E-Mail-Programm wird geöffnet. Bitte sende die vorbereitete Nachricht, damit deine Bestellung bei uns ankommt.';
     window.location.href = `mailto:minghettivelasco56@gmail.com?subject=${encodeURIComponent('Bestellung Geschenkgutschein')}&body=${encodeURIComponent(lines.join('\n'))}`;
