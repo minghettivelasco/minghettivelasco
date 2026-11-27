@@ -1,24 +1,13 @@
-// Adds/removes child sections, keeps required markers beside their labels and prepares an email with registration details.
+// Adds/removes child sections and prepares an email with registration details.
 // This static-site version does not upload/store form data; a mail app must be configured to submit it.
 document.addEventListener('DOMContentLoaded', () => {
-  // The form CSS uses flex-column labels; switch labels to normal flow so the required asterisk stays inline.
-  const requiredMarkerStyle = document.createElement('style');
-  requiredMarkerStyle.textContent = `
-    .form-grid label { display: block !important; }
-    .form-grid label input,
-    .form-grid label select,
-    .form-grid label textarea { display: block; width: 100%; margin-top: .55rem; }
-    .required-mark { display: inline !important; margin-left: .15rem; color: #b5362d; font-weight: 700; }
-  `;
-  document.head.append(requiredMarkerStyle);
-
   const list = document.getElementById('children-list');
   const addButton = document.getElementById('add-child');
   const form = document.getElementById('registration-form');
   const status = document.getElementById('form-status');
   if (!list || !addButton || !form) return;
 
-  const fields = `<div class="form-grid"><label>Vorname <span class="required-mark" aria-hidden="true">*</span><input name="child-first-name[]" required></label><label>Nachname <span class="required-mark" aria-hidden="true">*</span><input name="child-last-name[]" required></label><label>Alter <span class="required-mark" aria-hidden="true">*</span><input type="number" name="child-age[]" min="4" max="12" required></label><label>Schwimmniveau <span class="required-mark" aria-hidden="true">*</span><select name="child-level[]" required><option value="">Bitte auswählen</option><option>Beginner</option><option>Grundkenntnisse</option><option>Schwimmer</option></select></label><label class="field-wide">Bisheriger Schwimmkurs<input name="child-previous-course[]" placeholder="Falls zutreffend"></label><label class="field-wide">Kommentare<textarea name="child-comments[]" rows="3" placeholder="Besondere Hinweise oder Wünsche"></textarea></label></div>`;
+  const fields = `<div class="form-grid"><label>Vorname<input name="child-first-name[]" required></label><label>Nachname<input name="child-last-name[]" required></label><label>Alter<input type="number" name="child-age[]" min="4" max="12" required></label><label>Schwimmniveau<select name="child-level[]" required><option value="">Bitte auswählen</option><option>Beginner</option><option>Grundkenntnisse</option><option>Schwimmer</option></select></label><label class="field-wide">Bisheriger Schwimmkurs<input name="child-previous-course[]" placeholder="Falls zutreffend"></label><label class="field-wide">Kommentare<textarea name="child-comments[]" rows="3" placeholder="Besondere Hinweise oder Wünsche"></textarea></label></div>`;
   addButton.addEventListener('click', () => {
     const n = list.querySelectorAll('.child-entry').length + 1;
     const entry = document.createElement('section');

@@ -1,6 +1,2 @@
-/* Required-field marker styling */
-.required-mark { display:inline; margin-left:.15rem; color:#b5362d; font-weight:700; }
-.form-grid label { display:block; }
-.form-grid label input,
-.form-grid label select,
-.form-grid label textarea { display:block; margin-top:.55rem; }
+/* Temporary cleanup: remove the misplaced asterisk indicators from the signup form. */
+.required-mark { display:none !important; }
