@@ -1,6 +1,17 @@
-// Adds/removes child sections and prepares an email with the registration details.
+// Adds/removes child sections, keeps required markers beside their labels and prepares an email with registration details.
 // This static-site version does not upload/store form data; a mail app must be configured to submit it.
 document.addEventListener('DOMContentLoaded', () => {
+  // The form CSS uses flex-column labels; switch labels to normal flow so the required asterisk stays inline.
+  const requiredMarkerStyle = document.createElement('style');
+  requiredMarkerStyle.textContent = `
+    .form-grid label { display: block !important; }
+    .form-grid label input,
+    .form-grid label select,
+    .form-grid label textarea { display: block; width: 100%; margin-top: .55rem; }
+    .required-mark { display: inline !important; margin-left: .15rem; color: #b5362d; font-weight: 700; }
+  `;
+  document.head.append(requiredMarkerStyle);
+
   const list = document.getElementById('children-list');
   const addButton = document.getElementById('add-child');
   const form = document.getElementById('registration-form');
@@ -16,7 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
     list.append(entry);
     entry.querySelector('.remove-child').addEventListener('click', () => {
       entry.remove();
-      list.querySelectorAll('.child-entry-heading h4').forEach((heading, i) => { heading.textContent = `Kind ${i + 1}`; const remove = heading.parentElement.querySelector('.remove-child'); if (remove) remove.setAttribute('aria-label', `Kind ${i + 1} entfernen`); });
+      list.querySelectorAll('.child-entry-heading h4').forEach((heading, i) => {
+        heading.textContent = `Kind ${i + 1}`;
+        const remove = heading.parentElement.querySelector('.remove-child');
+        if (remove) remove.setAttribute('aria-label', `Kind ${i + 1} entfernen`);
+      });
     });
     entry.querySelector('input').focus();
   });
