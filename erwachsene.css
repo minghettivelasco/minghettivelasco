@@ -16,8 +16,15 @@
 .adult-program p { margin:0; color:inherit; opacity:.86; }
 .adult-program a { display:inline-block; margin-top:1rem; color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 .adult-prices { padding-top:2.5rem; }
-.adult-price-table { min-width:600px; }
+/* Match the gift voucher price table's full-width styling. */
+.adult-price-table { width:100%; border-collapse:collapse; text-align:left; }
+.adult-price-table th,.adult-price-table td { padding:1rem 1.2rem; border-bottom:1px solid var(--border); }
+.adult-price-table thead { color:var(--white); background:var(--navy); }
+.adult-price-table thead th { font-size:.82rem; letter-spacing:.04em; }
+.adult-price-table tbody tr:last-child th,.adult-price-table tbody tr:last-child td { border-bottom:0; }
+.adult-price-table tbody tr:nth-child(even) { background:var(--grey); }
+.adult-price-table tbody th { color:var(--navy); font-weight:700; }
 .adult-price-table tbody td:nth-child(2) { color:var(--teal); font-weight:700; }
 .adult-lesson-note { margin:1rem 0 0; color:var(--muted); font-weight:600; }
 @media(max-width:850px) { .adult-program-bar { grid-template-columns:1fr; }.adult-program { min-height:190px; } }
-@media(max-width:600px) { .adult-price-table th,.adult-price-table td { padding:.8rem .65rem; font-size:.84rem; }.adult-price-table thead th { font-size:.72rem; } }
+@media(max-width:600px) { .adult-price-table th,.adult-price-table td { padding:.8rem .65rem; font-size:.85rem; }.adult-price-table thead th { font-size:.72rem; } }
