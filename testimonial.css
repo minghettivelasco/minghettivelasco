@@ -1,0 +1,58 @@
+.course-testimonial {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 5rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  overflow: hidden;
+  border: 1px solid #b9d8d8;
+  border-left: 6px solid var(--teal);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #e9f3f3 0%, #f7fbfb 100%);
+  box-shadow: 0 14px 36px rgba(13, 31, 45, 0.08);
+}
+
+.course-testimonial::after {
+  position: absolute;
+  top: -1.5rem;
+  right: 1.25rem;
+  color: rgba(8, 123, 130, 0.12);
+  content: "“";
+  font-family: Georgia, serif;
+  font-size: 11rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.course-testimonial .testimonial-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #b9d8d8;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.course-testimonial p:last-child {
+  position: relative;
+  z-index: 1;
+  max-width: 72ch;
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+  font-style: italic;
+  line-height: 1.85;
+}
+
+@media (max-width: 760px) {
+  .course-testimonial {
+    margin: 0 0 3.5rem;
+    border-radius: 16px;
+  }
+}
