@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="home.css">
   <script src="offer.js" defer></script>
   <script src="quotes.js" defer></script>
+  <script src="baum-schnee.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -115,7 +116,10 @@
       </div>
     </section>
     <section class="xmas-tree" aria-labelledby="xmas-tree-title" data-offer hidden>
-      <img src="img/newsletter-baum.jpg" alt="Türkiser Tannenbaum mit Geschenken, vorne das Geschenk «Für dich: Privatlektion Schwimmen»" width="1000" height="712" loading="lazy">
+      <div class="xmas-tree-art" id="xmas-tree-art">
+        <img src="img/newsletter-baum.jpg" alt="Türkiser Tannenbaum mit Geschenken, vorne das Geschenk «Für dich: Privatlektion Schwimmen»" width="1000" height="712" loading="lazy">
+        <canvas aria-hidden="true"></canvas>
+      </div>
       <div class="xmas-tree-copy">
         <p class="eyebrow">Frohe Weihnachten</p>
         <h2 id="xmas-tree-title">Schwimmstunden unter dem <span>Weihnachtsbaum</span></h2>

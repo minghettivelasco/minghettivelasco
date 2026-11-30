@@ -104,10 +104,12 @@
 }
 /* Christmas tree above the quote waves (shown only while the offer runs) */
 .xmas-tree { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:2.5rem; align-items:center; padding:4rem 8% 1rem; background:var(--water); }
+.xmas-tree-art { position:relative; }
 .xmas-tree img { display:block; width:100%; height:auto; }
+.xmas-tree-art canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .xmas-tree h2 { margin:0 0 1rem; color:var(--navy); font-size:clamp(2.2rem,4.2vw,3.3rem); text-transform:uppercase; }
 .xmas-tree h2 span { color:var(--teal); }
 .xmas-tree-copy > p:not(.eyebrow) { max-width:34em; margin:0 0 1rem; color:var(--text); }
 .xmas-tree-offer { display:inline-block; padding:.55rem .9rem; border-radius:8px; background:#c81d25; color:#fff!important; font-weight:700; }
 .xmas-tree + .voices { padding-top:2.5rem; }
-@media (max-width:850px) { .xmas-tree { grid-template-columns:1fr; gap:1.2rem; padding:3rem 7% .5rem; }.xmas-tree img { max-width:520px; margin:0 auto; } }
+@media (max-width:850px) { .xmas-tree { grid-template-columns:1fr; gap:1.2rem; padding:3rem 7% .5rem; }.xmas-tree-art { width:100%; max-width:520px; margin:0 auto; } }

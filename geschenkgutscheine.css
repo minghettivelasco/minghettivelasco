@@ -107,10 +107,3 @@
 .gift-offer span { color:var(--text); font-weight:600; }
 .gift-bonus { margin:.5rem 0 0; padding:.75rem 1rem; border-radius:8px; background:#fdecec; color:#8f0d14; font-size:.92rem; font-weight:600; }
 .gift-bonus.is-earned { background:#c81d25; color:#fff; }
-/* Penguin Christmas scene at the end of the page */
-.pingu { position:relative; overflow:hidden; background:#e8f4f4; }
-.pingu svg { display:block; width:100%; height:clamp(300px,43vw,560px); }
-.pingu-caption { position:absolute; z-index:1; top:clamp(1rem,3vw,2.2rem); left:max(5vw,16px); margin:0; color:var(--navy); font:600 clamp(1.5rem,3.2vw,2.5rem)/1.05 var(--heading); text-transform:uppercase; }
-.pingu-caption span { display:block; margin-top:.4rem; color:var(--muted); font:600 .9rem/1.3 var(--body); text-transform:none; }
-.pingu-replay { position:absolute; right:max(5vw,16px); bottom:1rem; min-height:44px; padding:.6rem 1.1rem; border:0; border-radius:999px; background:var(--white); color:var(--navy); font:700 .9rem var(--body); cursor:pointer; box-shadow:0 6px 16px rgba(13,31,45,.25); }
-.pingu-replay:hover { background:var(--water); }
