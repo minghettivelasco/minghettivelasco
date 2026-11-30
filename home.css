@@ -26,7 +26,7 @@
 .proof strong { color:var(--teal); font:600 clamp(1.6rem,2.6vw,2.3rem)/1.05 var(--heading); text-transform:uppercase; }
 .proof span { color:var(--text); font-size:.92rem; line-height:1.45; }
 
-.coaches h2,.why h2,.quotes h2 { margin:0 0 2rem; color:var(--navy); font-size:clamp(2.2rem,4.6vw,3.4rem); }
+.coaches h2,.why h2,.voices h2 { margin:0 0 2rem; color:var(--navy); font-size:clamp(2.2rem,4.6vw,3.4rem); }
 .coach-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem; }
 .coach-card { overflow:hidden; border:1px solid var(--border); border-radius:12px; background:var(--white); box-shadow:0 10px 28px rgba(13,31,45,.07); }
 .coach-card img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
@@ -46,10 +46,6 @@
 .why-photo img { display:block; width:100%; height:auto; max-height:560px; object-fit:cover; border-radius:12px; }
 .why-photo figcaption { margin-top:.7rem; color:var(--muted); font-style:italic; text-align:center; }
 
-.quotes { padding-bottom:2rem; }
-.quote { max-width:900px; margin:0; padding:clamp(1.6rem,4vw,2.6rem); border-left:6px solid var(--teal); border-radius:16px; background:var(--water); }
-.quote p { margin:0; color:var(--navy); font-size:clamp(1.05rem,1.7vw,1.2rem); font-style:italic; line-height:1.8; }
-.quote footer { margin-top:1rem; color:var(--teal); font-weight:700; font-size:.9rem; }
 
 @media (max-width:900px) {
   .hero { grid-template-columns:1fr; min-height:0; }
@@ -66,3 +62,33 @@
   .why-list li { grid-template-columns:2.4rem minmax(0,1fr); }
 }
 .xmas-offer { font-weight:700; }
+
+/* Quote waves at the end of the homepage */
+.voices { padding:4.5rem 0 3.5rem; background:var(--white); overflow:hidden; }
+.voices-head { padding:0 8%; }
+.voices h2 { margin-bottom:.4rem; }
+.voices-hint { margin:0 0 1rem; color:var(--muted); font-size:.85rem; }
+.wave-row { position:relative; height:150px; overflow:hidden; cursor:pointer; }
+.wave-row--lilac { margin-top:-18px; }
+.wave-bg { position:absolute; top:20px; left:0; width:calc(100% + 240px); height:110px; background-repeat:repeat-x; background-size:240px 110px; animation:wave-drift 7s linear infinite; }
+.wave-row--sky .wave-bg { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Cpath d='M-120 55 C-90 95 -30 95 0 55 C30 15 90 15 120 55 S210 95 240 55 S330 15 360 55' fill='none' stroke='%23b3e3f7' stroke-width='42'/%3E%3C/svg%3E"); }
+.wave-row--lilac .wave-bg { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Cpath d='M-120 55 C-90 95 -30 95 0 55 C30 15 90 15 120 55 S210 95 240 55 S330 15 360 55' fill='none' stroke='%23a3b3f2' stroke-width='42'/%3E%3C/svg%3E"); background-position:-90px 0; animation-duration:9s; }
+@keyframes wave-drift { to { transform:translateX(-240px); } }
+.wave-track { position:relative; z-index:1; display:flex; align-items:center; width:max-content; height:100%; margin:0; padding:0; list-style:none; animation:quote-run var(--dur,90s) linear infinite; }
+.wave-track li { display:flex; align-items:baseline; gap:.7rem; padding-right:5rem; white-space:nowrap; }
+.wave-track q { color:var(--navy); font-size:1.08rem; font-style:italic; font-weight:600; }
+.wave-track q::before { content:"„"; }
+.wave-track q::after { content:"“"; }
+.wave-track span { color:var(--teal); font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.wave-row--lilac .wave-track span { color:#2d3f8c; }
+@keyframes quote-run { to { transform:translateX(-50%); } }
+.wave-row:hover .wave-track,.wave-row:focus-within .wave-track,.wave-row.is-paused .wave-track { animation-play-state:paused; }
+@media (max-width:600px) { .wave-row { height:130px; }.wave-bg { top:10px; }.wave-track q { font-size:.98rem; }.wave-track li { padding-right:3.5rem; } }
+@media (prefers-reduced-motion:reduce) {
+  .wave-bg,.wave-track { animation:none; }
+  .wave-row { height:auto; cursor:auto; }
+  .wave-bg { top:auto; bottom:0; opacity:.6; }
+  .wave-track { flex-direction:column; align-items:flex-start; gap:.8rem; width:auto; padding:1.5rem 8% 7rem; }
+  .wave-track li { flex-wrap:wrap; white-space:normal; padding:0; }
+  .voices-hint { display:none; }
+}
