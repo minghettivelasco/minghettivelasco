@@ -45,3 +45,23 @@ h1,h2,h3 { font-family:var(--heading); font-weight:600; line-height:1.08; }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
 .about-highlight-layout { display:flex; flex-wrap:wrap; align-items:flex-start; gap:2rem; margin-top:1.5rem; }.about-highlight-layout .about-highlight { margin-top:0; }.about-photo { flex:0 1 380px; margin:0; }.about-photo img { display:block; width:100%; height:auto; border-radius:12px; }
 [hidden] { display:none!important; }
+
+/* Purchase buttons: header link, button variants, in-section buttons and the closing band before the footer */
+.site-header nav { align-items:center; }
+.site-header nav a.nav-cta { padding:.55rem 1rem; border-radius:999px; background:var(--teal-light); color:var(--navy); }
+.site-header nav a.nav-cta:hover { background:var(--white); color:var(--navy); }
+.button--ghost { background:transparent; box-shadow:inset 0 0 0 2px var(--teal-light); }
+.button--ghost:hover { background:rgba(34,165,165,.18); }
+.button--outline { background:transparent; color:var(--teal); box-shadow:inset 0 0 0 2px var(--teal); }
+.button--outline:hover { background:var(--water); color:var(--teal); }
+.section-cta,.heading-actions,.why-actions { display:flex; flex-wrap:wrap; gap:.8rem; margin:2rem 0 0; }
+.heading-actions .button,.why-actions .button,.section-cta .button { margin-top:0; }
+.cta-band { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2rem 3rem; padding:4.5rem 8%; background:var(--navy); color:var(--white); }
+.cta-copy { max-width:620px; }
+.cta-band .eyebrow { color:var(--teal-light); }
+.cta-band h2 { margin:0 0 .8rem; font-size:clamp(2.2rem,4.6vw,3.4rem); text-transform:uppercase; }
+.cta-band p:not(.eyebrow) { margin:0; color:rgba(255,255,255,.8); font-size:1.08rem; }
+.cta-actions { display:flex; flex-wrap:wrap; gap:.8rem; }
+.cta-actions .button { margin-top:0; }
+.cta-band + .site-footer { border-top:1px solid rgba(255,255,255,.1); }
+@media (max-width:600px) { .cta-band { padding:3.5rem 7%; } .cta-actions,.cta-actions .button,.section-cta .button,.heading-actions .button,.why-actions .button { width:100%; text-align:center; } }
