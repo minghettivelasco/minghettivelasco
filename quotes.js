@@ -3,7 +3,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.wave-row').forEach((row) => {
-    const track = row.querySelector('.wave-track');
+    const track = row.querySelector('ul');
     if (!track) return;
     row.addEventListener('click', () => row.classList.toggle('is-paused'));
     if (reduce) return;

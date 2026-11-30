@@ -13,12 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const perLessonPrice = { 1: 85, 2: 120, 3: 150, 4: 180 };
   const updateTotal = () => {
     const people = Number(peopleSelect.value);
-    const lessons = Math.max(1, Number(lessonsInput.value) || 1);
+    const maxLessons = Number(lessonsInput.max) || 10;
+    const lessons = Math.min(maxLessons, Math.max(1, Number(lessonsInput.value) || 1));
     totalOutput.textContent = `CHF ${perLessonPrice[people] * lessons}.–`;
     if (!bonusOutput || !offer.active) return;
     const bonus = bonusFor(lessons);
     const missing = offer.perLessons - (lessons % offer.perLessons);
-    const nudge = missing < offer.perLessons && lessons + missing <= Number(lessonsInput.max || 20)
+    const nudge = missing < offer.perLessons && lessons + missing <= maxLessons
       ? ` Noch ${missing} ${plural(missing)} bis zur ${bonus > 0 ? 'nächsten ' : ''}Gratis-Lektion.` : '';
     bonusOutput.hidden = false;
     bonusOutput.classList.toggle('is-earned', bonus > 0);
@@ -45,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `Anzahl Lektionen à 30 Minuten: ${lessons}`,
       `Gesamtpreis: CHF ${total}.–`,
       ...(bonusFor(lessons) ? [`Weihnachtsaktion: +${bonusFor(lessons)} ${plural(bonusFor(lessons))} geschenkt (total ${lessons + bonusFor(lessons)} Lektionen)`] : []),
+      'Gültigkeit: 1 Jahr ab Kaufdatum',
       '', 'Zahlung per Banküberweisung; Rechnung und Bankdaten werden per E-Mail erwartet.',
       'Bitte Gutschein-Nr. intern vergeben; diese wird nicht durch das Formular erstellt.'
     ];
