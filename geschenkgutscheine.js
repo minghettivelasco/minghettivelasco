@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `Gesamtpreis: CHF ${total}.–`,
       ...(bonusFor(lessons) ? [`Weihnachtsaktion: +${bonusFor(lessons)} ${plural(bonusFor(lessons))} geschenkt (total ${lessons + bonusFor(lessons)} Lektionen)`] : []),
       'Gültigkeit: 1 Jahr ab Kaufdatum',
+      `Newsletter: ${data.get('no-newsletter') ? 'Nein, kein Newsletter gewünscht' : 'Ja'}`,
       '', 'Zahlung per Banküberweisung; Rechnung und Bankdaten werden per E-Mail erwartet.',
       'Bitte Gutschein-Nr. intern vergeben; diese wird nicht durch das Formular erstellt.'
     ];

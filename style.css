@@ -78,3 +78,6 @@ h1,h2,h3 { font-family:var(--heading); font-weight:600; line-height:1.08; }
 .legal-lead { margin:1.5rem 0 0; font-size:1.08rem; }
 .legal-date { margin-top:2rem; font-size:.85rem; }
 .todo { padding:.05rem .35rem; border-radius:4px; background:#fff1b8; color:#6b5200; font-weight:700; }
+.newsletter-optout { margin:0 0 1.2rem; padding:1rem 1.1rem; border:1px solid var(--border); border-radius:9px; }
+.newsletter-optout { display:flex; align-items:flex-start; gap:.7rem; color:var(--text); font-size:.9rem; line-height:1.6; }
+.newsletter-optout input { flex:0 0 auto; width:19px; height:19px; margin-top:.15rem; accent-color:var(--teal); }
