@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const status = document.getElementById('gift-form-status');
   if (!form || !peopleSelect || !lessonsInput || !totalOutput) return;
 
-  const perLessonPrice = { 1: 90, 2: 100, 3: 120, 4: 160 };
+  const perLessonPrice = { 1: 85, 2: 120, 3: 150, 4: 180 };
   const updateTotal = () => {
     const people = Number(peopleSelect.value);
     const lessons = Math.max(1, Number(lessonsInput.value) || 1);
