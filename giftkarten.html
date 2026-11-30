@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#0d1f2d">
   <meta name="description" content="Schwimmkurs-Gutscheine von Minghetti & Velasco: flexible Lektionen für Einzelpersonen und kleine Gruppen.">
   <title>Geschenkgutscheine | Minghetti &amp; Velasco</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="geschenkgutscheine.css">
+  <script src="offer.js" defer></script>
   <script src="geschenkgutscheine.js" defer></script>
+  <script src="pinguin.js" defer></script>
 </head>
 <body class="inner-page gift-page">
   <header class="site-header">
@@ -21,16 +21,29 @@
       <a href="erwachsene.html">Erwachsene</a>
       <a href="sommerkurse.html">Sommerkurse für Kinder</a>
       <a href="ueber-uns.html">Über uns</a>
+      <a class="nav-cta" href="giftkarten.html#bestellformular">Gutschein kaufen</a>
     </nav>
   </header>
 
   <main class="inner-content gift-content">
     <a class="back-link" href="index.html">← Zur Startseite</a>
-    <header class="gift-heading">
+    <header class="gift-heading gift-hero">
+      <div class="gift-hero-copy">
       <p class="eyebrow">Ein Geschenk, das bewegt</p>
       <h1>Schwimmstunden<br><span>verschenken</span></h1>
       <p class="intro">Noch kein Weihnachtsgeschenk? Falls Ihre Liebsten schon immer richtig crawlen wollten, noch nie schwimmen lernen durften, den nächsten technischen Sprung ins (nicht so) kalte Wasser wagen wollen, sind Sie bei uns richtig. Verschenken Sie eine gemeinsame Partnerstunde, Gruppenstunde mit Bekannten oder Privatstunden.</p>
+      <p class="gift-offer" data-offer hidden><strong>Weihnachtsaktion bis 23. Dezember</strong><span>Pro 5 Lektionen gibt es 1 Lektion geschenkt: 5 + 1 oder 10 + 2.</span></p>
       <a class="button" href="#bestellformular">Bestellformular</a>
+      </div>
+      <figure class="gift-hero-photo">
+        <span class="gift-snow gift-snow--one" aria-hidden="true">❄</span>
+        <span class="gift-snow gift-snow--two" aria-hidden="true">❄</span>
+        <div class="gift-hero-frame">
+          <img src="img/team-weihnachten.jpg" alt="Raffaele und Annelie mit Weihnachtsmützen" width="680" height="850">
+          <figcaption>Frohe Weihnachten von Raffaele &amp; Annelie</figcaption>
+        </div>
+        <a class="gift-hero-tag" href="#bestellformular"><small>Gutschein</small><strong>Schwimmstunden</strong><span>ab CHF 85</span></a>
+      </figure>
     </header>
 
     <section class="gift-prices" aria-labelledby="prices-title">
@@ -40,14 +53,15 @@
         <table class="gift-price-table">
           <thead><tr><th scope="col">Personen</th><th scope="col">Preis pro Lektion</th><th scope="col">Preis pro Person</th></tr></thead>
           <tbody>
-            <tr><th scope="row">1 Person</th><td>CHF 90</td><td>CHF 90</td></tr>
-            <tr><th scope="row">2 Personen</th><td>CHF 100</td><td>CHF 50</td></tr>
-            <tr><th scope="row">3 Personen</th><td>CHF 120</td><td>CHF 40</td></tr>
-            <tr><th scope="row">4 Personen</th><td>CHF 160</td><td>CHF 40</td></tr>
+            <tr><th scope="row">1 Person</th><td>CHF 85</td><td>CHF 85</td></tr>
+            <tr><th scope="row">2 Personen</th><td>CHF 120</td><td>CHF 60</td></tr>
+            <tr><th scope="row">3 Personen</th><td>CHF 150</td><td>CHF 50</td></tr>
+            <tr><th scope="row">4 Personen</th><td>CHF 180</td><td>CHF 45</td></tr>
           </tbody>
         </table>
       </div>
-      <aside class="gift-advice"><strong>Unser Tipp</strong><p>Wir empfehlen Gruppen mit ähnlichem Schwimmniveau. Für eine Beratung schreib uns gerne eine E-Mail. Die Termine zur Einlösung vereinbaren wir individuell nach dem Kauf.</p></aside>
+      <p class="section-cta"><a class="button" href="#bestellformular">Gutschein jetzt bestellen</a></p>
+      <aside class="gift-advice"><strong>Unser Tipp</strong><p>Wir empfehlen Gruppen mit ähnlichem Schwimmniveau. Für eine Beratung schreib uns gerne eine E-Mail. Die Termine zur Einlösung vereinbaren wir individuell nach dem Kauf. Gutscheine sind ab Kaufdatum ein Jahr gültig.</p></aside>
     </section>
 
     <section class="gift-order" id="bestellformular" aria-labelledby="order-title">
@@ -78,20 +92,29 @@
                 <option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option>
               </select>
             </label>
-            <label>Anzahl Lektionen <span class="field-hint">Eine Lektion = 30 Minuten</span>
-              <input type="number" name="lessons" id="gift-lessons" min="1" max="20" value="1" required>
+            <label>Anzahl Lektionen <span class="field-hint">Eine Lektion = 30 Minuten · max. 10 pro Gutschein</span>
+              <input type="number" name="lessons" id="gift-lessons" min="1" max="10" value="1" required>
             </label>
           </div>
-          <p class="gift-total" aria-live="polite">Gesamtpreis: <strong id="gift-total">CHF 90</strong></p>
+          <p class="gift-total" aria-live="polite">Gesamtpreis: <strong id="gift-total">CHF 85.–</strong></p>
+          <p class="gift-bonus" id="gift-bonus" aria-live="polite" hidden></p>
         </fieldset>
-        <div class="gift-payment"><strong>Zahlung per Banküberweisung</strong><p>Keine Online-Zahlung. Du erhältst die Rechnung und Bankdaten per E-Mail. Der Gutschein wird nach Zahlungseingang erstellt und zugestellt.</p></div>
+        <label class="consent newsletter-optout"><input type="checkbox" name="no-newsletter"><span>Ich möchte <strong>keinen</strong> Newsletter erhalten. Als Kundin oder Kunde erhältst du sonst gelegentlich unseren Newsletter mit Neuigkeiten zu unseren Schwimmkursen. Abmelden ist jederzeit mit einer kurzen E-Mail möglich.</span></label>
+        <div class="gift-payment"><strong>Zahlung per Banküberweisung</strong><p>Keine Online-Zahlung. Du erhältst die Rechnung und Bankdaten per E-Mail. Der Gutschein wird nach Zahlungseingang erstellt und zugestellt. Er ist ab Kaufdatum ein Jahr gültig.</p></div>
         <button class="button gift-submit" type="submit">Bestellung per E-Mail vorbereiten</button>
         <p class="gift-form-status" id="gift-form-status" role="status" aria-live="polite"></p>
-        <p class="gift-smallprint">Das Formular erstellt eine E-Mail auf deinem Gerät. Bitte sende sie ab, damit deine Bestellung bei uns ankommt. Es werden keine persönlichen Daten auf der Website gespeichert.</p>
+        <p class="gift-smallprint">Das Formular erstellt eine E-Mail auf deinem Gerät. Bitte sende sie ab, damit deine Bestellung bei uns ankommt. Es werden keine persönlichen Daten auf der Website gespeichert. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </form>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="index.html">Minghetti <span>&amp;</span> Velasco</a><p><a href="mailto:minghettivelasco56@gmail.com">Kontakt per E-Mail</a></p><small>© 2026 Minghetti &amp; Velasco</small></footer>
+  <section class="pingu" data-pingu="offer" aria-label="Weihnachtsgruss" hidden></section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="cta-copy"><p class="eyebrow">Für dich selbst?</p><h2 id="cta-title">Lieber selbst ins Wasser?</h2><p>Buche Lektionen direkt bei uns, privat oder mit bis zu vier Personen.</p></div>
+    <div class="cta-actions"><a class="button" href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Schwimmlektion&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Schwimmlektionen.%0A%0AName%3A%0AAnzahl%20Personen%20%281%E2%80%934%29%3A%0ASchwimmniveau%3A%0AMein%20Ziel%20%28z.%20B.%20sicherer%20schwimmen%2C%20Crawl%2C%20Triathlon%29%3A%0AM%C3%B6gliche%20Tage%20und%20Zeiten%3A%0ANewsletter%20%28Kundinnen%20und%20Kunden%20erhalten%20ihn%20automatisch%2C%20Abmeldung%20jederzeit%29%3A%20Ja%20%2F%20Nein%0A%0AFreundliche%20Gr%C3%BCsse">Lektion anfragen</a><a class="button button--ghost" href="sommerkurse.html">Sommerkurse für Kinder</a></div>
+  </section>
+
+  <footer class="site-footer"><a class="brand" href="index.html">Minghetti <span>&amp;</span> Velasco</a><p><a href="mailto:minghettivelasco56@gmail.com">Kontakt per E-Mail</a></p><p class="footer-legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p><small>© 2026 Minghetti &amp; Velasco</small></footer>
 </body>
 </html>

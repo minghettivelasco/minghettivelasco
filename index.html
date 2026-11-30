@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1f2d">
-  <meta name="description" content="Schwimmkurse und persönliche Schwimmlektionen von Minghetti & Velasco.">
-  <title>Frohe Weihnachten | Minghetti &amp; Velasco</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Schwimmunterricht von Raffaele Minghetti und Annelie Velasco: ehemalige Wettkampfschwimmer und Clubmeister des SC Tägi Wettingen, 18 Jahre Unterrichtserfahrung, Gruppen von maximal vier Personen.">
+  <title>Schwimmunterricht mit Wettkampferfahrung | Minghetti &amp; Velasco</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="offer.js" defer></script>
+  <script src="quotes.js" defer></script>
+  <script src="baum-schnee.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -19,21 +21,91 @@
       <a href="erwachsene.html">Erwachsene</a>
       <a href="sommerkurse.html">Sommerkurse für Kinder</a>
       <a href="ueber-uns.html">Über uns</a>
+      <a class="nav-cta" href="giftkarten.html#bestellformular">Gutschein kaufen</a>
     </nav>
   </header>
+
+  <aside class="xmas-strip" aria-label="Weihnachtsgeschenk" data-snow="always">
+    <p><span aria-hidden="true">❄</span> Noch kein Weihnachtsgeschenk? Verschenke Schwimmstunden.<b class="xmas-offer" data-offer hidden> Bis 23. Dezember: pro 5 Lektionen 1 Lektion geschenkt.</b></p>
+    <a class="xmas-button" href="giftkarten.html#bestellformular">Gutschein bestellen <span aria-hidden="true">→</span></a>
+  </aside>
+
   <main>
-    <section class="welcome">
-      <span class="snowflake snowflake-one" aria-hidden="true">❄</span>
-      <span class="snowflake snowflake-two" aria-hidden="true">❄</span>
-      <span class="snowflake snowflake-three" aria-hidden="true">❄</span>
-      <div class="welcome-copy">
-        <p class="eyebrow">Minghetti &amp; Velasco · Schwimmunterricht</p>
-        <h1>Frohe<br><span>Weihnachten</span></h1>
-        <p class="intro">Schenke Freude und Sicherheit im Wasser – oder entdecke unsere Schwimmkurse für Gross und Klein.</p>
-        <a class="text-link" href="#angebote">Unsere Angebote <span aria-hidden="true">↓</span></a>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Raffaele Minghetti &amp; Annelie Velasco</p>
+        <h1>Schwimmen lernen bei zwei <span>Wettkampf&shy;schwimmern</span></h1>
+        <p class="hero-intro">Ehemalige Wettkampfschwimmer und Clubmeister des SC Tägi Wettingen. SLRG-zertifiziert, 18 Jahre Unterrichtserfahrung, Gruppen von maximal vier Personen.</p>
+        <div class="hero-actions">
+          <a class="button" href="erwachsene.html">Für Erwachsene</a>
+          <a class="button button--ghost" href="sommerkurse.html">Für Kinder</a>
+        </div>
       </div>
-      <span class="welcome-note">Mit Freude<br>ins Wasser</span>
+      <figure class="hero-media">
+        <img src="img/raffaele-ruecken.jpg" alt="Raffaele Minghetti beim Rückenschwimmen" width="1800" height="1568">
+        <figcaption>Raffaele im Rückenschwimmen</figcaption>
+      </figure>
     </section>
+
+    <section class="proof" aria-label="Auf einen Blick">
+      <article><strong>18 Jahre</strong><span>Unterrichtserfahrung: Raffaele 10, Annelie 8</span></article>
+      <article><strong>Clubmeister</strong><span>Beide mehrfach beim SC Tägi Wettingen</span></article>
+      <article><strong>2× SM</strong><span>Raffaele an den Schweizermeisterschaften 2017 und 2019</span></article>
+      <article><strong>Max. 4</strong><span>Personen pro Gruppe</span></article>
+    </section>
+
+    <section class="coaches section-wrap" aria-labelledby="coaches-title">
+      <p class="eyebrow">Wer dich trainiert</p>
+      <h2 id="coaches-title">Zwei Coaches aus dem Wettkampfsport</h2>
+      <div class="coach-grid">
+        <article class="coach-card">
+          <img src="img/annelie-startsprung.jpg" alt="Annelie Velasco beim Startsprung" width="1400" height="934" loading="lazy">
+          <div class="coach-body">
+            <h3>Annelie Velasco</h3>
+            <ul>
+              <li>8 Jahre Unterrichtserfahrung</li>
+              <li>Mehrfache Clubmeisterin SC Tägi Wettingen</li>
+              <li>Starts an internationalen Meetings: Eulach-Meeting, Basler Cup, Aargau Open</li>
+              <li>Heute Coach beim SC Tägi Wettingen</li>
+              <li>SLRG Plus Pool &amp; BLS-AED zertifiziert</li>
+            </ul>
+          </div>
+        </article>
+        <article class="coach-card">
+          <img src="img/raffaele-rueckenstart.jpg" alt="Raffaele Minghetti beim Rückenstart" width="1400" height="984" loading="lazy">
+          <div class="coach-body">
+            <h3>Raffaele Minghetti</h3>
+            <ul>
+              <li>10 Jahre Unterrichtserfahrung</li>
+              <li>Mehrfacher Clubmeister SC Tägi Wettingen</li>
+              <li>Schweizermeisterschaften 2017 und 2019</li>
+              <li>Starts an internationalen Meetings: Basler Cup, Hi-Point Meeting Zürich, Aargau Open</li>
+              <li>2025 Schwimmlehrer an der Schule Würenlos</li>
+              <li>SLRG Plus Pool &amp; BLS-AED zertifiziert</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="section-cta"><a class="button" href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Schwimmlektion&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Schwimmlektionen.%0A%0AName%3A%0AAnzahl%20Personen%20%281%E2%80%934%29%3A%0ASchwimmniveau%3A%0AMein%20Ziel%20%28z.%20B.%20sicherer%20schwimmen%2C%20Crawl%2C%20Triathlon%29%3A%0AM%C3%B6gliche%20Tage%20und%20Zeiten%3A%0ANewsletter%20%28Kundinnen%20und%20Kunden%20erhalten%20ihn%20automatisch%2C%20Abmeldung%20jederzeit%29%3A%20Ja%20%2F%20Nein%0A%0AFreundliche%20Gr%C3%BCsse">Lektion bei uns anfragen</a></p>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <div class="why-copy">
+        <p class="eyebrow">Warum wir</p>
+        <h2 id="why-title">Was dich bei uns erwartet</h2>
+        <ol class="why-list">
+          <li><strong>Technik aus dem Wettkampfsport</strong><p>Wir wissen aus eigener Erfahrung, worauf es im Wasser ankommt: vom ersten Beinschlag bis zum sauberen Crawl oder zur Triathlon-Vorbereitung.</p></li>
+          <li><strong>Immer dieselben zwei Coaches</strong><p>Du lernst bei uns beiden, jede Lektion. Wir kennen deinen Stand und bauen darauf auf.</p></li>
+          <li><strong>Kleine Gruppen</strong><p>Privat oder mit bis zu vier Personen. So bleibt Zeit für jede einzelne Korrektur.</p></li>
+        </ol>
+        <div class="why-actions"><a class="button" href="erwachsene.html">Preise ansehen</a><a class="button button--outline" href="giftkarten.html#bestellformular">Als Gutschein verschenken</a></div>
+      </div>
+      <figure class="why-photo">
+        <img src="img/team.jpg" alt="Raffaele und Annelie lachend in einer Türe" width="979" height="1300" loading="lazy">
+        <figcaption>Ehrgeizig im Wasser, entspannt am Beckenrand.</figcaption>
+      </figure>
+    </section>
+
     <section class="offers section-wrap" id="angebote">
       <p class="eyebrow">Entdecke unser Angebot</p>
       <h2>Finde dein Angebot</h2>
@@ -44,7 +116,54 @@
         <a class="offer-card offer-card--about" href="ueber-uns.html"><span class="card-number">04</span><h3>Über uns</h3><span class="card-link">Raffaele &amp; Annelie <b aria-hidden="true">↗</b></span></a>
       </div>
     </section>
+    <section class="xmas-tree" aria-labelledby="xmas-tree-title" data-xmas>
+      <div class="xmas-tree-art" id="xmas-tree-art" data-snow="hover" data-snow-edge>
+        <img src="img/newsletter-baum.jpg" alt="Türkiser Tannenbaum mit Geschenken, vorne das Geschenk «Für dich: Privatlektion Schwimmen»" width="1000" height="712" loading="lazy">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="xmas-tree-copy">
+        <p class="eyebrow">Frohe Weihnachten</p>
+        <h2 id="xmas-tree-title">Schwimmstunden unter dem <span>Weihnachtsbaum</span></h2>
+        <p>Ob die ersten Züge, ein sauberer Crawl oder mehr Sicherheit im Wasser: ein Gutschein für eine Privat- oder Gruppenlektion ist ein Geschenk, das bleibt.</p>
+        <p class="xmas-tree-offer" data-offer hidden>Bis 23. Dezember: pro 5 Lektionen 1 Lektion geschenkt.</p>
+        <a class="button" href="giftkarten.html#bestellformular">Gutschein bestellen</a>
+      </div>
+    </section>
+    <section class="voices" aria-labelledby="voices-title">
+      <div class="voices-head">
+        <p class="eyebrow">Stimmen unserer Kunden</p>
+        <h2 id="voices-title">Was andere über uns sagen</h2>
+        <p class="voices-hint">Zum Lesen anhalten: mit der Maus darüberfahren oder antippen.</p>
+      </div>
+      <div class="wave-row wave-row--shallow" data-speed="42">
+        <ul aria-label="Stimmen zu den Sommerkursen">
+          <li><q>Mir hat gefallen, dass es sehr kleine Gruppen waren und dass ihr so feinfühlig und wohlwollend auf die Kinder eingegangen seid.</q><span>Eltern, Sommerkurs</span></li>
+          <li><q>Raffaele war sehr freundlich, motivierend und geduldig. Wir konnten von Tag zu Tag sichtbare Fortschritte erkennen.</q><span>Eltern, Sommerkurs</span></li>
+          <li><q>Die professionelle und herzliche Betreuung hat uns überzeugt.</q><span>Eltern, Sommerkurs</span></li>
+          <li><q>Ihr vermittelt wichtige Fähigkeiten auf spielerische und liebevolle Art.</q><span>Eltern, Sommerkurs</span></li>
+        </ul>
+      </div>
+      <div class="wave-row wave-row--mid" data-speed="36">
+        <ul aria-label="Stimmen zu den Privatlektionen">
+          <li><q>Ich war überrascht, wie professionell die Privatstunden ablaufen.</q><span>Privatlektion</span></li>
+          <li><q>Mir gefallen die ehrlichen Tipps sehr gut.</q><span>Privatlektion</span></li>
+          <li><q>Ich würde Annelie sofort weiterempfehlen.</q><span>Privatlektion</span></li>
+        </ul>
+      </div>
+      <div class="wave-row wave-row--deep" data-speed="40">
+        <ul aria-label="Weitere Stimmen zu den Privatlektionen">
+          <li><q>Mir gefällt sehr, dass die Lernenden gelobt werden, wenn sie Fortschritte machen.</q><span>Privatlektion</span></li>
+          <li><q>Eine professionelle Schwimmstunde, welche auf eine persönliche Technik personalisiert wurde.</q><span>Privatlektion</span></li>
+          <li><q>Ich freue mich immer wieder auf Ihre Schwimmstunden.</q><span>Privatlektion</span></li>
+        </ul>
+      </div>
+      <div class="wave-foot" aria-hidden="true"></div>
+    </section>
   </main>
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="cta-copy"><p class="eyebrow">Bereit fürs Wasser?</p><h2 id="cta-title">Starte mit deiner ersten Lektion</h2><p>Schreib uns kurz, was du dir vorstellst. Wir melden uns mit Terminvorschlägen.</p></div>
+    <div class="cta-actions"><a class="button" href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Schwimmlektion&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Schwimmlektionen.%0A%0AName%3A%0AAnzahl%20Personen%20%281%E2%80%934%29%3A%0ASchwimmniveau%3A%0AMein%20Ziel%20%28z.%20B.%20sicherer%20schwimmen%2C%20Crawl%2C%20Triathlon%29%3A%0AM%C3%B6gliche%20Tage%20und%20Zeiten%3A%0ANewsletter%20%28Kundinnen%20und%20Kunden%20erhalten%20ihn%20automatisch%2C%20Abmeldung%20jederzeit%29%3A%20Ja%20%2F%20Nein%0A%0AFreundliche%20Gr%C3%BCsse">Lektion anfragen</a><a class="button button--ghost" href="giftkarten.html#bestellformular">Gutschein verschenken</a><a class="button button--ghost" href="sommerkurse.html#anmeldung">Sommerkurs anmelden</a></div>
+  </section>
   <footer class="site-footer">
     <a class="brand" href="index.html">Minghetti <span>&amp;</span> Velasco</a>
     <p>Fragen? <a href="mailto:minghettivelasco56@gmail.com">Schreib uns eine E-Mail</a></p>
@@ -58,8 +177,9 @@
         <input id="newsletter-email" type="email" name="E-Mail-Adresse" autocomplete="email" placeholder="deine@email.ch" required style="flex:1 1 220px;min-height:44px;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.5);border-radius:6px;font:inherit;">
         <button type="submit" style="min-height:44px;padding:.65rem 1rem;border:0;border-radius:6px;background:var(--teal-light);color:var(--navy);font:700 .9rem var(--body);cursor:pointer;">Abonnieren</button>
       </div>
-      <small style="display:block;margin-top:.5rem;">Beim Absenden öffnet sich dein E-Mail-Programm. Bitte sende die vorbereitete Nachricht ab, damit wir deine Anmeldung erhalten.</small>
+      <small style="display:block;margin-top:.5rem;">Beim Absenden öffnet sich dein E-Mail-Programm. Bitte sende die vorbereitete Nachricht ab, damit wir deine Anmeldung erhalten. Mehr dazu in der <a href="datenschutz.html" style="color:inherit;">Datenschutzerklärung</a>.</small>
     </form>
+    <p class="footer-legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
     <small>© 2026 Minghetti &amp; Velasco</small>
   </footer>
 </body>
