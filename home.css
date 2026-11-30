@@ -65,3 +65,4 @@
   .proof article { padding:1.2rem 1rem; }
   .why-list li { grid-template-columns:2.4rem minmax(0,1fr); }
 }
+.xmas-offer { font-weight:700; }
