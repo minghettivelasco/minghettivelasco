@@ -1,0 +1,3 @@
+/* Fonts served from this website (no request to Google). Open Sans and Oswald, SIL Open Font License. Latin subset covers German and French. */
+@font-face { font-family:'Open Sans'; font-style:normal; font-weight:400 700; font-stretch:100%; font-display:swap; src:url(open-sans-latin.woff2) format('woff2'); }
+@font-face { font-family:'Oswald'; font-style:normal; font-weight:500 700; font-display:swap; src:url(oswald-latin.woff2) format('woff2'); }

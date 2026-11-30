@@ -6,9 +6,7 @@
   <meta name="theme-color" content="#0d1f2d">
   <meta name="description" content="Schwimmunterricht von Raffaele Minghetti und Annelie Velasco: ehemalige Wettkampfschwimmer und Clubmeister des SC Tägi Wettingen, 18 Jahre Unterrichtserfahrung, Gruppen von maximal vier Personen.">
   <title>Schwimmunterricht mit Wettkampferfahrung | Minghetti &amp; Velasco</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
   <script src="offer.js" defer></script>
@@ -23,6 +21,7 @@
       <a href="erwachsene.html">Erwachsene</a>
       <a href="sommerkurse.html">Sommerkurse für Kinder</a>
       <a href="ueber-uns.html">Über uns</a>
+      <a class="nav-cta" href="giftkarten.html#bestellformular">Gutschein kaufen</a>
     </nav>
   </header>
 
@@ -87,6 +86,7 @@
           </div>
         </article>
       </div>
+      <p class="section-cta"><a class="button" href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Schwimmlektion&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Schwimmlektionen.%0A%0AName%3A%0AAnzahl%20Personen%20%281%E2%80%934%29%3A%0ASchwimmniveau%3A%0AMein%20Ziel%20%28z.%20B.%20sicherer%20schwimmen%2C%20Crawl%2C%20Triathlon%29%3A%0AM%C3%B6gliche%20Tage%20und%20Zeiten%3A%0ANewsletter%20%28Kundinnen%20und%20Kunden%20erhalten%20ihn%20automatisch%2C%20Abmeldung%20jederzeit%29%3A%20Ja%20%2F%20Nein%0A%0AFreundliche%20Gr%C3%BCsse">Lektion bei uns anfragen</a></p>
     </section>
 
     <section class="why" aria-labelledby="why-title">
@@ -98,6 +98,7 @@
           <li><strong>Immer dieselben zwei Coaches</strong><p>Du lernst bei uns beiden, jede Lektion. Wir kennen deinen Stand und bauen darauf auf.</p></li>
           <li><strong>Kleine Gruppen</strong><p>Privat oder mit bis zu vier Personen. So bleibt Zeit für jede einzelne Korrektur.</p></li>
         </ol>
+        <div class="why-actions"><a class="button" href="erwachsene.html">Preise ansehen</a><a class="button button--outline" href="giftkarten.html#bestellformular">Als Gutschein verschenken</a></div>
       </div>
       <figure class="why-photo">
         <img src="img/team.jpg" alt="Raffaele und Annelie lachend in einer Türe" width="979" height="1300" loading="lazy">
@@ -159,6 +160,10 @@
       <div class="wave-foot" aria-hidden="true"></div>
     </section>
   </main>
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="cta-copy"><p class="eyebrow">Bereit fürs Wasser?</p><h2 id="cta-title">Starte mit deiner ersten Lektion</h2><p>Schreib uns kurz, was du dir vorstellst. Wir melden uns mit Terminvorschlägen.</p></div>
+    <div class="cta-actions"><a class="button" href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Schwimmlektion&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Schwimmlektionen.%0A%0AName%3A%0AAnzahl%20Personen%20%281%E2%80%934%29%3A%0ASchwimmniveau%3A%0AMein%20Ziel%20%28z.%20B.%20sicherer%20schwimmen%2C%20Crawl%2C%20Triathlon%29%3A%0AM%C3%B6gliche%20Tage%20und%20Zeiten%3A%0ANewsletter%20%28Kundinnen%20und%20Kunden%20erhalten%20ihn%20automatisch%2C%20Abmeldung%20jederzeit%29%3A%20Ja%20%2F%20Nein%0A%0AFreundliche%20Gr%C3%BCsse">Lektion anfragen</a><a class="button button--ghost" href="giftkarten.html#bestellformular">Gutschein verschenken</a><a class="button button--ghost" href="sommerkurse.html#anmeldung">Sommerkurs anmelden</a></div>
+  </section>
   <footer class="site-footer">
     <a class="brand" href="index.html">Minghetti <span>&amp;</span> Velasco</a>
     <p>Fragen? <a href="mailto:minghettivelasco56@gmail.com">Schreib uns eine E-Mail</a></p>
@@ -172,8 +177,9 @@
         <input id="newsletter-email" type="email" name="E-Mail-Adresse" autocomplete="email" placeholder="deine@email.ch" required style="flex:1 1 220px;min-height:44px;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.5);border-radius:6px;font:inherit;">
         <button type="submit" style="min-height:44px;padding:.65rem 1rem;border:0;border-radius:6px;background:var(--teal-light);color:var(--navy);font:700 .9rem var(--body);cursor:pointer;">Abonnieren</button>
       </div>
-      <small style="display:block;margin-top:.5rem;">Beim Absenden öffnet sich dein E-Mail-Programm. Bitte sende die vorbereitete Nachricht ab, damit wir deine Anmeldung erhalten.</small>
+      <small style="display:block;margin-top:.5rem;">Beim Absenden öffnet sich dein E-Mail-Programm. Bitte sende die vorbereitete Nachricht ab, damit wir deine Anmeldung erhalten. Mehr dazu in der <a href="datenschutz.html" style="color:inherit;">Datenschutzerklärung</a>.</small>
     </form>
+    <p class="footer-legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
     <small>© 2026 Minghetti &amp; Velasco</small>
   </footer>
 </body>
