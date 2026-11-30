@@ -65,3 +65,16 @@ h1,h2,h3 { font-family:var(--heading); font-weight:600; line-height:1.08; }
 .cta-actions .button { margin-top:0; }
 .cta-band + .site-footer { border-top:1px solid rgba(255,255,255,.1); }
 @media (max-width:600px) { .cta-band { padding:3.5rem 7%; } .cta-actions,.cta-actions .button,.section-cta .button,.heading-actions .button,.why-actions .button { width:100%; text-align:center; } }
+
+/* Legal pages and footer links */
+.footer-legal a { color:rgba(255,255,255,.76)!important; }
+.legal-page h1 { font-size:clamp(3rem,7vw,5rem); hyphens:manual; }
+.legal-page section { max-width:75ch; padding:1.6rem 0; border-top:1px solid var(--border); }
+.legal-page section:first-of-type { margin-top:2rem; }
+.legal-page h2 { margin:0 0 .8rem; color:var(--navy); font-size:1.6rem; }
+.legal-page section p { margin:.6rem 0; color:var(--muted); }
+.legal-page section p strong { color:var(--text); }
+.legal-page a:not(.back-link) { color:var(--teal); }
+.legal-lead { margin:1.5rem 0 0; font-size:1.08rem; }
+.legal-date { margin-top:2rem; font-size:.85rem; }
+.todo { padding:.05rem .35rem; border-radius:4px; background:#fff1b8; color:#6b5200; font-weight:700; }
