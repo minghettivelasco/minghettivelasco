@@ -7,7 +7,45 @@
   // It is visible by default and only removed afterwards, so it never depends on this script.
   var xmas = Date.now() < new Date('2027-01-07T00:00:00+01:00').getTime();
   window.MV_OFFER = { active: active, perLessons: 5 };
+
+  // New year's resolutions: from 7 January to the end of February the homepage strip
+  // shows one of three texts (next one on every page load) and bubbles instead of snow.
+  var now = Date.now();
+  var resolutions = now >= new Date('2027-01-07T00:00:00+01:00').getTime();
+  var stripOver = now >= new Date('2027-03-01T00:00:00+01:00').getTime();
+  var RESOLUTIONS = [
+    { text: 'Neues Jahr, neuer Vorsatz: endlich richtig crawlen.', button: 'Lektion anfragen', href: 'erwachsene.html' },
+    { text: 'Dein Vorsatz für 2027? Wir sorgen dafür, dass er länger hält als bis Februar.', button: 'Jetzt starten', href: 'index.html#angebote' },
+    { text: 'Erster Triathlon 2027? Mach das Schwimmen zu deiner Stärke.', button: 'Coaching anfragen', href: 'erwachsene.html#programs-title' }
+  ];
+  function nextResolution() {
+    var i;
+    try {
+      var stored = localStorage.getItem('mv-resolution');
+      i = stored === null ? 0 : (Number(stored) + 1) % RESOLUTIONS.length;
+      if (isNaN(i)) i = 0;
+      localStorage.setItem('mv-resolution', String(i));
+    } catch (e) {
+      i = Math.floor(Math.random() * RESOLUTIONS.length);
+    }
+    return RESOLUTIONS[i];
+  }
+  function updateStrip() {
+    var strip = document.querySelector('[data-strip]');
+    if (!strip || !resolutions) return;
+    if (stripOver) { strip.hidden = true; return; }
+    var r = nextResolution();
+    strip.setAttribute('aria-label', 'Gute Vorsätze');
+    strip.dataset.snowKind = 'bubbles';
+    var p = strip.querySelector('p');
+    var a = strip.querySelector('a');
+    p.textContent = r.text;
+    a.textContent = r.button + ' →';
+    a.setAttribute('href', r.href);
+  }
+
   function show() {
+    updateStrip();
     if (!xmas) document.querySelectorAll('[data-xmas]').forEach(function (el) { el.hidden = true; });
     if (!active) return;
     document.querySelectorAll('[data-offer]').forEach(function (el) { el.hidden = false; });
