@@ -24,6 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     entry.querySelector('input').focus();
   });
+  form.addEventListener('mv-sent', () => {
+    list.querySelectorAll('.child-entry').forEach((entry, i) => { if (i > 0) entry.remove(); });
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -33,6 +36,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const lines = ['ANMELDUNG SOMMERKURS KINDER', `Kontakt: ${contact} · ${d.get('email')} · ${d.get('phone')}`];
     first.forEach((name, i) => lines.push(`Kind ${i + 1}: ${name} ${last[i]}, ${age[i]} Jahre, ${level[i]}` + (previous[i] ? ` · Bisheriger Kurs: ${previous[i]}` : '') + (comments[i] ? ` · Bemerkungen: ${comments[i]}` : '')));
     lines.push('AGB: bestätigt', MVForm.newsletterLine(d));
-    MVForm.send({ form, status, what: 'deine Anmeldung', subject: `Sommerkurs: ${contact} (${first.length} ${first.length === 1 ? 'Kind' : 'Kinder'})`, lines });
+    MVForm.send({
+      form, status, what: 'deine Anmeldung', type: 'Sommerkurs', name: `${d.get('parent-first-name')}`, replyTo: d.get('email'),
+      subject: `Sommerkurs: ${contact} (${first.length} ${first.length === 1 ? 'Kind' : 'Kinder'})`, lines,
+      fields: {
+        'Kontaktperson': contact, 'E-Mail': d.get('email'), 'Telefon': d.get('phone'), 'Anzahl Kinder': first.length,
+        'Kinder': lines.filter((l) => l.startsWith('Kind ')).join('\n'), 'AGB': 'bestätigt',
+        'Newsletter': d.get('no-newsletter') ? 'Nein' : 'Ja'
+      }
+    });
   });
 });

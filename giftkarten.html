@@ -80,32 +80,32 @@
           </div>
         </fieldset>
         <fieldset>
-          <legend>Angaben zum Beschenkten</legend>
-          <div class="gift-form-grid">
-            <label>Vorname des Beschenkten<input name="recipient-first-name" autocomplete="off" required></label>
-            <label>Nachname des Beschenkten<input name="recipient-last-name" autocomplete="off" required></label>
+          <legend>Gutscheine</legend>
+          <div id="voucher-list">
+            <div class="voucher-entry">
+              <div class="voucher-entry-heading"><h4>Gutschein 1</h4></div>
+              <div class="gift-form-grid">
+                <label>Vorname der beschenkten Person<input name="recipient-first-name[]" autocomplete="off" required></label>
+                <label>Nachname der beschenkten Person<input name="recipient-last-name[]" autocomplete="off" required></label>
+                <label>Anzahl Personen
+                  <select name="people[]" required><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option></select>
+                </label>
+                <label>Anzahl Lektionen <span class="field-hint">Eine Lektion = 30 Minuten · max. 10</span>
+                  <input type="number" name="lessons[]" min="1" max="10" value="1" required>
+                </label>
+              </div>
+              <p class="voucher-cost">Preis dieses Gutscheins: <strong>CHF 85.–</strong></p>
+              <p class="gift-bonus" hidden></p>
+            </div>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend>Dein Gutschein</legend>
-          <div class="gift-form-grid">
-            <label>Anzahl Personen
-              <select name="people" id="gift-people" required>
-                <option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option>
-              </select>
-            </label>
-            <label>Anzahl Lektionen <span class="field-hint">Eine Lektion = 30 Minuten · max. 10 pro Gutschein</span>
-              <input type="number" name="lessons" id="gift-lessons" min="1" max="10" value="1" required>
-            </label>
-          </div>
-          <p class="gift-total" aria-live="polite">Gesamtpreis: <strong id="gift-total">CHF 85.–</strong></p>
-          <p class="gift-bonus" id="gift-bonus" aria-live="polite" hidden></p>
+          <button class="add-voucher-button" type="button" id="add-voucher">+ Weiteren Gutschein hinzufügen</button>
+          <p class="gift-total" aria-live="polite">Gesamtpreis: <strong id="gift-total">CHF 85.–</strong> <span id="gift-count"></span></p>
         </fieldset>
         <label class="consent newsletter-optout"><input type="checkbox" name="no-newsletter"><span>Ich möchte <strong>keinen</strong> Newsletter erhalten. Als Kundin oder Kunde erhältst du sonst gelegentlich unseren Newsletter mit Neuigkeiten zu unseren Schwimmkursen. Abmelden ist jederzeit mit einer kurzen E-Mail möglich.</span></label>
         <div class="gift-payment"><strong>Zahlung per Banküberweisung</strong><p>Keine Online-Zahlung. Du erhältst die Rechnung und Bankdaten per E-Mail. Der Gutschein wird nach Zahlungseingang erstellt und zugestellt. Er ist ab Kaufdatum ein Jahr gültig.</p></div>
-        <button class="button gift-submit" type="submit">Bestellung per E-Mail vorbereiten</button>
+        <button class="button gift-submit" type="submit">Bestellung senden</button>
         <p class="gift-form-status" id="gift-form-status" role="status" aria-live="polite"></p>
-        <p class="gift-smallprint">Das Formular erstellt eine E-Mail auf deinem Gerät. Bitte sende sie ab, damit deine Bestellung bei uns ankommt. Es werden keine persönlichen Daten auf der Website gespeichert. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <p class="gift-smallprint"><span class="mv-note"></span> Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </form>
     </section>
   </main>

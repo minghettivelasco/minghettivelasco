@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', fromHash);
   fromHash();
   syncPeople();
+  form.addEventListener('mv-sent', syncPeople);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -31,7 +32,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const offerText = d.get('offer') === 'Kleingruppe' ? `Kleingruppe, ${n} Personen` : `${d.get('offer')}${n !== '1' ? `, ${n} Personen` : ''}`;
     const v = (key) => (d.get(key) || '').toString().trim();
     MVForm.send({
-      form, status, what: 'deine Anfrage',
+      form, status, what: 'deine Anfrage', type: 'Erwachsene', name: v('first-name'), replyTo: v('email'),
+      fields: {
+        'Name': name, 'E-Mail': v('email'), 'Telefon': v('phone'), 'Angebot': d.get('offer'), 'Personen': Number(n),
+        'Niveau': v('level'), 'Ziel': v('goal'), 'Mögliche Zeiten': v('times'), 'Empfohlen von': v('referred-by'),
+        'Newsletter': d.get('no-newsletter') ? 'Nein' : 'Ja', 'Nachricht': v('message')
+      },
       subject: `Anfrage Erwachsene: ${name} (${offerText})`,
       lines: [
         'ANFRAGE ERWACHSENE',
