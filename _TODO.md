@@ -17,6 +17,7 @@ Keine Passwörter hier eintragen.
 - [ ] Schule Baden anschreiben für Wettbewerb / Triathlon
 - [ ] Instagram-Gewinnspiel lancieren (z. B. „Gewinne eine Privatlektion: folge uns und markiere zwei Freunde“)
 - [ ] Januar-Challenge starten (Technik-Tipps als Reels, passend zum Vorsatz-Balken)
+- [ ] Gruppenkurse können wir auf Anfrage zusammenstellen: auf der Website und auf Instagram kommunizieren
 
 ## Videoideen
 
