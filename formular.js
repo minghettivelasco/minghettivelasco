@@ -7,7 +7,7 @@
 // 2. ENDPOINT is empty: the customer's mail program opens with a prepared e-mail.
 //    A box with the details and a copy button appears in case no mail program opens.
 (function () {
-  var ENDPOINT = ''; // Web-App-URL aus Google Apps Script hier eintragen (https://script.google.com/macros/s/.../exec)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby258kZkihT64pQI6QQPt5OsQOY4uHurqaVuqDWrB2tFRvetxsGnrTr6BM53RMNOkaN/exec'; // Web-App-URL aus Google Apps Script hier eintragen (https://script.google.com/macros/s/.../exec)
   var TO = 'minghettivelasco56@gmail.com';
 
   function fallback(form, text) {
