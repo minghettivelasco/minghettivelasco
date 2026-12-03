@@ -88,3 +88,20 @@ h1,h2,h3 { font-family:var(--heading); font-weight:600; line-height:1.08; }
 .newsletter-optout { margin:0 0 1.2rem; padding:1rem 1.1rem; border:1px solid var(--border); border-radius:9px; }
 .newsletter-optout { display:flex; align-items:flex-start; gap:.7rem; color:var(--text); font-size:.9rem; line-height:1.6; }
 .newsletter-optout input { flex:0 0 auto; width:19px; height:19px; margin-top:.15rem; accent-color:var(--teal); }
+/* Referral: "Empfiehl uns weiter" (homepage and adults page) */
+.referral { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:3rem; align-items:center; padding:4.5rem 8%; background:var(--water); }
+.referral h2 { margin:0 0 1rem; color:var(--navy); font-size:clamp(2.2rem,4.4vw,3.4rem); text-transform:uppercase; }
+.referral h2 span { color:var(--teal); }
+.referral-copy > p:not(.eyebrow) { max-width:36em; margin:0 0 1rem; color:var(--text); }
+.referral-how { color:var(--muted)!important; font-size:.92rem; }
+.referral-actions { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.2rem; }
+.referral-actions .button { margin-top:0; }
+.referral-deals { display:grid; gap:1rem; }
+.deal { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:1.2rem; padding:1.4rem 1.6rem; border-radius:16px; color:#fff; }
+.deal strong { font:600 clamp(3rem,6vw,4.4rem)/1 var(--heading); white-space:nowrap; }
+.deal span { font-weight:600; line-height:1.4; }
+.deal--you { background:var(--teal); }
+.deal--friend { background:var(--navy); }
+.deal--friend strong { color:var(--teal-light); }
+.adult-content .referral { margin:0 calc(50% - 50vw); padding-left:max(7%,calc((100vw - 1100px)/2)); padding-right:max(7%,calc((100vw - 1100px)/2)); }
+@media (max-width:850px) { .referral { grid-template-columns:1fr; gap:2rem; padding:3.5rem 7%; } }
