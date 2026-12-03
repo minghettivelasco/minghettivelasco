@@ -37,22 +37,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const people = Number(data.get('people'));
     const lessons = Number(data.get('lessons'));
     const total = perLessonPrice[people] * lessons;
+    const buyer = `${data.get('buyer-first-name')} ${data.get('buyer-last-name')}`.trim();
+    const bonus = bonusFor(lessons);
     const lines = [
-      'Bestellung Geschenkgutschein', '',
-      `Käufer: ${data.get('buyer-first-name')} ${data.get('buyer-last-name')}`,
-      `E-Mail: ${data.get('email')}`,
-      `Beschenkte Person: ${data.get('recipient-first-name')} ${data.get('recipient-last-name')}`,
-      `Anzahl Personen pro Lektion: ${people}`,
-      `Anzahl Lektionen à 30 Minuten: ${lessons}`,
-      `Gesamtpreis: CHF ${total}.–`,
-      ...(bonusFor(lessons) ? [`Weihnachtsaktion: +${bonusFor(lessons)} ${plural(bonusFor(lessons))} geschenkt (total ${lessons + bonusFor(lessons)} Lektionen)`] : []),
+      'BESTELLUNG GESCHENKGUTSCHEIN',
+      `Gutschein: ${people} ${people === 1 ? 'Person' : 'Personen'} · ${lessons} ${plural(lessons)} à 30 Min. · CHF ${total}.–`,
+      bonus ? `Weihnachtsaktion: +${bonus} ${plural(bonus)} geschenkt (total ${lessons + bonus} Lektionen)` : null,
+      `Käufer: ${buyer} · ${data.get('email')}`,
+      `Beschenkt: ${data.get('recipient-first-name')} ${data.get('recipient-last-name')}`,
       'Gültigkeit: 1 Jahr ab Kaufdatum',
-      `Newsletter: ${data.get('no-newsletter') ? 'Nein, kein Newsletter gewünscht' : 'Ja'}`,
-      '', 'Zahlung per Banküberweisung; Rechnung und Bankdaten werden per E-Mail erwartet.',
-      'Bitte Gutschein-Nr. intern vergeben; diese wird nicht durch das Formular erstellt.'
+      MVForm.newsletterLine(data),
+      '', 'Intern: Rechnung mit Bankdaten senden, Gutschein-Nr. vergeben, nach Zahlungseingang Gutschein erstellen.'
     ];
-    status.textContent = 'Dein E-Mail-Programm wird geöffnet. Bitte sende die vorbereitete Nachricht, damit deine Bestellung bei uns ankommt.';
-    window.location.href = `mailto:minghettivelasco56@gmail.com?subject=${encodeURIComponent('Bestellung Geschenkgutschein')}&body=${encodeURIComponent(lines.join('\n'))}`;
+    MVForm.send({ form, status, what: 'deine Bestellung', subject: `Gutschein: ${buyer} (${people} Pers., ${lessons} ${plural(lessons)})`, lines });
   });
   updateTotal();
 });

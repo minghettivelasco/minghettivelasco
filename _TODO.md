@@ -11,7 +11,7 @@ Keine Passwörter hier eintragen.
 - [ ] Film: Delfin schwimmen in der Limmat – Legends-Badekappe nicht vergessen!
 - [ ] 6. Januar: Vorsatz-Balken auf der Startseite gemeinsam anschauen (Erinnerung im Chat ist eingerichtet)
 - [ ] Revolut: prüfen, ob die IBAN mit CH beginnt (dann QR-Rechnung möglich)
-- [ ] Newsletter-Tool (z. B. Brevo) einrichten, damit Mails nicht im Spam landen
+- [ ] Brevo prüfen und einrichten (Newsletter-Liste mit automatischer Abmeldung): Konto anlegen, 2-Faktor-Login, Vertrag zur Datenbearbeitung (DPA) akzeptieren, Absender auf eigener Domain, Datenschutzerklärung ergänzen
 - [ ] Google-Unternehmensprofil erstellen und zufriedene Kunden um Bewertungen bitten
 - [ ] Website-Adresse in die Instagram-Bio eintragen
 - [ ] Schule Baden anschreiben für Wettbewerb / Triathlon
