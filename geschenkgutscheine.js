@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const plural = (n) => (n === 1 ? 'Lektion' : 'Lektionen');
   if (!form || !peopleSelect || !lessonsInput || !totalOutput) return;
 
-  const perLessonPrice = { 1: 85, 2: 120, 3: 150, 4: 180 };
+  const perLessonPrice = { 1: 85, 2: 120, 3: 165, 4: 200 };
   const updateTotal = () => {
     const people = Number(peopleSelect.value);
     const maxLessons = Number(lessonsInput.max) || 10;

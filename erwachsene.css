@@ -28,3 +28,12 @@
 .adult-lesson-note { margin:1rem 0 0; color:var(--muted); font-weight:600; }
 @media(max-width:850px) { .adult-program-bar { grid-template-columns:1fr; }.adult-program { min-height:190px; } }
 @media(max-width:600px) { .adult-price-table th,.adult-price-table td { padding:.8rem .65rem; font-size:.85rem; }.adult-price-table thead th { font-size:.72rem; } }
+/* What every adult lesson includes */
+.lesson-includes { margin-top:1.8rem; padding:1.6rem 1.8rem; border-radius:14px; background:var(--water); }
+.lesson-includes h3 { margin:0 0 1rem; color:var(--navy); font-size:1.5rem; }
+.lesson-includes ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:0; padding:0; list-style:none; counter-reset:inc; }
+.lesson-includes li { display:flex; flex-direction:column; gap:.3rem; padding:1.1rem 1.2rem; border-radius:10px; background:#fff; counter-increment:inc; }
+.lesson-includes li::before { content:counter(inc); color:var(--teal); font:600 2rem/1 var(--heading); }
+.lesson-includes strong { color:var(--navy); }
+.lesson-includes span { color:var(--muted); font-size:.92rem; }
+@media(max-width:760px) { .lesson-includes ol { grid-template-columns:1fr; } }
