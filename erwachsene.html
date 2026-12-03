@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="erwachsene.css">
+  <link rel="stylesheet" href="formular.css">
+  <script src="formular.js" defer></script>
+  <script src="anfrage.js" defer></script>
 </head>
 <body class="inner-page adult-page">
   <header class="site-header">
@@ -28,7 +31,7 @@
       <p class="eyebrow">Individuell trainieren</p>
       <h1>Schwimmen für<br><span>Erwachsene</span></h1>
       <p class="intro">Kein Kurs von der Stange: Ob du deine Technik verbessern, sicherer schwimmen oder gemeinsam mit anderen trainieren möchtest, wir richten jede Lektion nach deinem Ziel, deinem Tempo und deinem Niveau.</p>
-      <div class="heading-actions"><a class="button" href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Schwimmlektion&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Schwimmlektionen.%0A%0AName%3A%0AAnzahl%20Personen%20%281%E2%80%934%29%3A%0ASchwimmniveau%3A%0AMein%20Ziel%20%28z.%20B.%20sicherer%20schwimmen%2C%20Crawl%2C%20Triathlon%29%3A%0AM%C3%B6gliche%20Tage%20und%20Zeiten%3A%0AEmpfohlen%20von%20%28falls%20zutreffend%29%3A%0ANewsletter%20%28Kundinnen%20und%20Kunden%20erhalten%20ihn%20automatisch%2C%20Abmeldung%20jederzeit%29%3A%20Ja%20%2F%20Nein%0A%0AFreundliche%20Gr%C3%BCsse">Lektion anfragen</a><a class="button button--outline" href="#adult-prices-title">Preise ansehen</a></div>
+      <div class="heading-actions"><a class="button" href="#anfrage">Lektion anfragen</a><a class="button button--outline" href="#adult-prices-title">Preise ansehen</a></div>
     </header>
 
     <section class="adult-programs" aria-labelledby="programs-title">
@@ -37,7 +40,7 @@
       <div class="adult-program-bar">
         <article class="adult-program adult-program--private"><span class="adult-program-number">01</span><div><h3>Privat 1:1</h3><p>Individueller Schwimmunterricht, abgestimmt auf dein Niveau und deine Ziele.</p></div></article>
         <article class="adult-program adult-program--group"><span class="adult-program-number">02</span><div><h3>Schwimmen gemeinsam</h3><p>Trainiere mit bis zu vier Personen. Ähnliches Schwimmniveau in der Gruppe empfehlen wir.</p></div></article>
-        <article class="adult-program adult-program--triathlon"><span class="adult-program-number">03</span><div><h3>Triathlon-Coaching</h3><p>Wir schreiben Trainings und coachen Triathletinnen und Triathleten.</p><a href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Triathlon-Coaching&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Triathlon-Coaching.%0A%0AName%3A%0AN%C3%A4chster%20Wettkampf%20%2F%20Ziel%3A%0AAktuelles%20Schwimmniveau%3A%0A%0AFreundliche%20Gr%C3%BCsse">Coaching anfragen →</a></div></article>
+        <article class="adult-program adult-program--triathlon"><span class="adult-program-number">03</span><div><h3>Triathlon-Coaching</h3><p>Wir schreiben Trainings und coachen Triathletinnen und Triathleten.</p><a href="#anfrage-triathlon">Coaching anfragen →</a></div></article>
       </div>
     </section>
 
@@ -64,7 +67,62 @@
           <li><strong>Schriftliche Zusammenfassung</strong><span>Mit deinen Schwierigkeiten, Fortschritten und Übungen fürs nächste Training.</span></li>
         </ol>
       </div>
-      <div class="section-cta"><a class="button" href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Schwimmlektion&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Schwimmlektionen.%0A%0AName%3A%0AAnzahl%20Personen%20%281%E2%80%934%29%3A%0ASchwimmniveau%3A%0AMein%20Ziel%20%28z.%20B.%20sicherer%20schwimmen%2C%20Crawl%2C%20Triathlon%29%3A%0AM%C3%B6gliche%20Tage%20und%20Zeiten%3A%0AEmpfohlen%20von%20%28falls%20zutreffend%29%3A%0ANewsletter%20%28Kundinnen%20und%20Kunden%20erhalten%20ihn%20automatisch%2C%20Abmeldung%20jederzeit%29%3A%20Ja%20%2F%20Nein%0A%0AFreundliche%20Gr%C3%BCsse">Jetzt Lektion anfragen</a><a class="button button--outline" href="giftkarten.html#bestellformular">Als Gutschein verschenken</a></div>
+      <div class="section-cta"><a class="button" href="#anfrage">Jetzt Lektion anfragen</a><a class="button button--outline" href="giftkarten.html#bestellformular">Als Gutschein verschenken</a></div>
+    </section>
+
+    <section class="adult-request" id="anfrage" aria-labelledby="anfrage-title">
+      <p class="eyebrow">Unverbindlich anfragen</p>
+      <h2 id="anfrage-title">Lektion anfragen</h2>
+      <p class="adult-request-intro">Privatlektion, Kleingruppe oder Triathlon-Coaching: Füll das Formular aus, wir melden uns per E-Mail mit Terminvorschlägen.</p>
+      <form class="mv-form" id="adult-form">
+        <fieldset>
+          <legend>Kontakt</legend>
+          <div class="mv-grid">
+            <label>Vorname<input name="first-name" autocomplete="given-name" required></label>
+            <label>Nachname<input name="last-name" autocomplete="family-name" required></label>
+            <label>E-Mail<input type="email" name="email" autocomplete="email" required></label>
+            <label>Telefon <span class="mv-optional">(optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dein Training</legend>
+          <div class="mv-grid">
+            <label>Angebot
+              <select name="offer" required>
+                <option value="Privatlektion">Privatlektion (1 Person)</option>
+                <option value="Kleingruppe">Kleingruppe (2–4 Personen)</option>
+                <option value="Triathlon-Coaching">Triathlon-Coaching</option>
+              </select>
+            </label>
+            <label>Anzahl Personen
+              <select name="people" required><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option></select>
+            </label>
+            <label>Schwimmniveau
+              <select name="level" required>
+                <option value="">Bitte auswählen</option>
+                <option>Unsicher im Wasser</option>
+                <option>Grundkenntnisse</option>
+                <option>Gute Schwimmerin / guter Schwimmer</option>
+                <option>Wettkampf / Triathlon</option>
+              </select>
+            </label>
+            <label>Ziel <span class="mv-optional">(optional)</span><input name="goal" placeholder="z. B. Crawl lernen, erster Triathlon"></label>
+            <label class="mv-wide">Mögliche Tage und Zeiten<input name="times" placeholder="z. B. Mo und Mi ab 18 Uhr, Sa morgens" required></label>
+            <label class="mv-wide">Nachricht <span class="mv-optional">(optional)</span><textarea name="message" rows="3"></textarea></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Empfehlung</legend>
+          <div class="mv-grid">
+            <label class="mv-wide">Empfohlen von <span class="mv-optional">(optional, Vor- und Nachname)</span><input name="referred-by" autocomplete="off"></label>
+          </div>
+          <p class="mv-hint">Wurdest du von einer Kundin oder einem Kunden empfohlen? Dann erhältst du <strong>15 %</strong> auf deine erste Lektion, und die empfehlende Person <strong>20 %</strong> auf ihre nächste Privatlektion.</p>
+        </fieldset>
+        <label class="consent newsletter-optout"><input type="checkbox" name="no-newsletter"><span>Ich möchte <strong>keinen</strong> Newsletter erhalten. Als Kundin oder Kunde erhältst du sonst gelegentlich unseren Newsletter mit Neuigkeiten zu unseren Schwimmkursen. Abmelden ist jederzeit mit einer kurzen E-Mail möglich.</span></label>
+        <button class="button" type="submit">Anfrage senden</button>
+        <p class="mv-status" id="adult-form-status" role="status" aria-live="polite"></p>
+        <p class="mv-privacy"><span class="mv-note"></span> Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      </form>
     </section>
 
     <section class="referral" aria-labelledby="referral-title">
@@ -77,7 +135,7 @@
       </div>
       <div class="referral-deals">
         <div class="deal deal--you"><strong>20&nbsp;%</strong><span>für dich auf deine nächste Privatlektion</span></div>
-        <div class="deal deal--friend"><strong>15&nbsp;%</strong><span>für die neue Person auf ihre erste Lektion, egal welches Format</span></div>
+        <div class="deal deal--friend"><strong>15&nbsp;%</strong><span>für die neue Person auf ihre erste Lektion: Privat, Gruppe oder Triathlon</span></div>
       </div>
     </section>
   </main>

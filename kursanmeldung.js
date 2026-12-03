@@ -24,15 +24,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     entry.querySelector('input').focus();
   });
+  form.addEventListener('mv-sent', () => {
+    list.querySelectorAll('.child-entry').forEach((entry, i) => { if (i > 0) entry.remove(); });
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const d = new FormData(form);
-    const lines = ['Anmeldung Sommerkurs Kinder', '', `Kontaktperson: ${d.get('parent-first-name')} ${d.get('parent-last-name')}`, `E-Mail: ${d.get('email')}`, `Telefon: ${d.get('phone')}`, '', 'Angaben zu den Kindern:'];
+    const contact = `${d.get('parent-first-name')} ${d.get('parent-last-name')}`.trim();
     const first = d.getAll('child-first-name[]'), last = d.getAll('child-last-name[]'), age = d.getAll('child-age[]'), level = d.getAll('child-level[]'), previous = d.getAll('child-previous-course[]'), comments = d.getAll('child-comments[]');
-    first.forEach((name, i) => lines.push('', `Kind ${i + 1}: ${name} ${last[i]}`, `Alter: ${age[i]}`, `Schwimmniveau: ${level[i]}`, `Bisheriger Schwimmkurs: ${previous[i] || 'Keine Angabe'}`, `Kommentare: ${comments[i] || 'Keine'}`));
-    lines.push('', 'AGB und Einwilligung wurden bestätigt.', `Newsletter: ${d.get('no-newsletter') ? 'Nein, kein Newsletter gewünscht' : 'Ja'}`);
-    status.textContent = 'Dein E-Mail-Programm wird geöffnet. Bitte sende die vorbereitete Nachricht, damit deine Anmeldung bei uns ankommt.';
-    window.location.href = `mailto:minghettivelasco56@gmail.com?subject=${encodeURIComponent('Anmeldung Sommerkurs Kinder')}&body=${encodeURIComponent(lines.join('\n'))}`;
+    const lines = ['ANMELDUNG SOMMERKURS KINDER', `Kontakt: ${contact} · ${d.get('email')} · ${d.get('phone')}`];
+    first.forEach((name, i) => lines.push(`Kind ${i + 1}: ${name} ${last[i]}, ${age[i]} Jahre, ${level[i]}` + (previous[i] ? ` · Bisheriger Kurs: ${previous[i]}` : '') + (comments[i] ? ` · Bemerkungen: ${comments[i]}` : '')));
+    lines.push('AGB: bestätigt', MVForm.newsletterLine(d));
+    MVForm.send({
+      form, status, what: 'deine Anmeldung', type: 'Sommerkurs', name: `${d.get('parent-first-name')}`, replyTo: d.get('email'),
+      subject: `Sommerkurs: ${contact} (${first.length} ${first.length === 1 ? 'Kind' : 'Kinder'})`, lines,
+      fields: {
+        'Kontaktperson': contact, 'E-Mail': d.get('email'), 'Telefon': d.get('phone'), 'Anzahl Kinder': first.length,
+        'Kinder': lines.filter((l) => l.startsWith('Kind ')).join('\n'), 'AGB': 'bestätigt',
+        'Newsletter': d.get('no-newsletter') ? 'Nein' : 'Ja'
+      }
+    });
   });
 });

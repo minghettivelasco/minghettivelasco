@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="geschenkgutscheine.css">
   <script src="offer.js" defer></script>
+  <link rel="stylesheet" href="formular.css">
+  <script src="formular.js" defer></script>
   <script src="geschenkgutscheine.js" defer></script>
   <script src="pinguin.js" defer></script>
 </head>
@@ -78,32 +80,32 @@
           </div>
         </fieldset>
         <fieldset>
-          <legend>Angaben zum Beschenkten</legend>
-          <div class="gift-form-grid">
-            <label>Vorname des Beschenkten<input name="recipient-first-name" autocomplete="off" required></label>
-            <label>Nachname des Beschenkten<input name="recipient-last-name" autocomplete="off" required></label>
+          <legend>Gutscheine</legend>
+          <div id="voucher-list">
+            <div class="voucher-entry">
+              <div class="voucher-entry-heading"><h4>Gutschein 1</h4></div>
+              <div class="gift-form-grid">
+                <label>Vorname der beschenkten Person<input name="recipient-first-name[]" autocomplete="off" required></label>
+                <label>Nachname der beschenkten Person<input name="recipient-last-name[]" autocomplete="off" required></label>
+                <label>Anzahl Personen
+                  <select name="people[]" required><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option></select>
+                </label>
+                <label>Anzahl Lektionen <span class="field-hint">Eine Lektion = 30 Minuten · max. 10</span>
+                  <input type="number" name="lessons[]" min="1" max="10" value="1" required>
+                </label>
+              </div>
+              <p class="voucher-cost">Preis dieses Gutscheins: <strong>CHF 85.–</strong></p>
+              <p class="gift-bonus" hidden></p>
+            </div>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend>Dein Gutschein</legend>
-          <div class="gift-form-grid">
-            <label>Anzahl Personen
-              <select name="people" id="gift-people" required>
-                <option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option>
-              </select>
-            </label>
-            <label>Anzahl Lektionen <span class="field-hint">Eine Lektion = 30 Minuten · max. 10 pro Gutschein</span>
-              <input type="number" name="lessons" id="gift-lessons" min="1" max="10" value="1" required>
-            </label>
-          </div>
-          <p class="gift-total" aria-live="polite">Gesamtpreis: <strong id="gift-total">CHF 85.–</strong></p>
-          <p class="gift-bonus" id="gift-bonus" aria-live="polite" hidden></p>
+          <button class="add-voucher-button" type="button" id="add-voucher">+ Weiteren Gutschein hinzufügen</button>
+          <p class="gift-total" aria-live="polite">Gesamtpreis: <strong id="gift-total">CHF 85.–</strong> <span id="gift-count"></span></p>
         </fieldset>
         <label class="consent newsletter-optout"><input type="checkbox" name="no-newsletter"><span>Ich möchte <strong>keinen</strong> Newsletter erhalten. Als Kundin oder Kunde erhältst du sonst gelegentlich unseren Newsletter mit Neuigkeiten zu unseren Schwimmkursen. Abmelden ist jederzeit mit einer kurzen E-Mail möglich.</span></label>
         <div class="gift-payment"><strong>Zahlung per Banküberweisung</strong><p>Keine Online-Zahlung. Du erhältst die Rechnung und Bankdaten per E-Mail. Der Gutschein wird nach Zahlungseingang erstellt und zugestellt. Er ist ab Kaufdatum ein Jahr gültig.</p></div>
-        <button class="button gift-submit" type="submit">Bestellung per E-Mail vorbereiten</button>
+        <button class="button gift-submit" type="submit">Bestellung senden</button>
         <p class="gift-form-status" id="gift-form-status" role="status" aria-live="polite"></p>
-        <p class="gift-smallprint">Das Formular erstellt eine E-Mail auf deinem Gerät. Bitte sende sie ab, damit deine Bestellung bei uns ankommt. Es werden keine persönlichen Daten auf der Website gespeichert. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <p class="gift-smallprint"><span class="mv-note"></span> Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </form>
     </section>
   </main>
@@ -112,7 +114,7 @@
 
   <section class="cta-band" aria-labelledby="cta-title">
     <div class="cta-copy"><p class="eyebrow">Für dich selbst?</p><h2 id="cta-title">Lieber selbst ins Wasser?</h2><p>Buche Lektionen direkt bei uns, privat oder mit bis zu vier Personen.</p></div>
-    <div class="cta-actions"><a class="button" href="mailto:minghettivelasco56@gmail.com?subject=Anfrage%20Schwimmlektion&amp;body=Hallo%20Raffaele%20und%20Annelie%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20Schwimmlektionen.%0A%0AName%3A%0AAnzahl%20Personen%20%281%E2%80%934%29%3A%0ASchwimmniveau%3A%0AMein%20Ziel%20%28z.%20B.%20sicherer%20schwimmen%2C%20Crawl%2C%20Triathlon%29%3A%0AM%C3%B6gliche%20Tage%20und%20Zeiten%3A%0AEmpfohlen%20von%20%28falls%20zutreffend%29%3A%0ANewsletter%20%28Kundinnen%20und%20Kunden%20erhalten%20ihn%20automatisch%2C%20Abmeldung%20jederzeit%29%3A%20Ja%20%2F%20Nein%0A%0AFreundliche%20Gr%C3%BCsse">Lektion anfragen</a><a class="button button--ghost" href="sommerkurse.html">Sommerkurse für Kinder</a></div>
+    <div class="cta-actions"><a class="button" href="erwachsene.html#anfrage">Lektion anfragen</a><a class="button button--ghost" href="sommerkurse.html">Sommerkurse für Kinder</a></div>
   </section>
 
   <footer class="site-footer"><a class="brand" href="index.html">Minghetti <span>&amp;</span> Velasco</a><p><a href="mailto:minghettivelasco56@gmail.com">Kontakt per E-Mail</a></p><p class="footer-legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p><small>© 2026 Minghetti &amp; Velasco</small></footer>
