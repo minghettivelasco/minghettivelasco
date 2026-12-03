@@ -14,6 +14,7 @@ Keine Passwörter hier eintragen.
 - [ ] Newsletter-Tool (z. B. Brevo) einrichten, damit Mails nicht im Spam landen
 - [ ] Google-Unternehmensprofil erstellen und zufriedene Kunden um Bewertungen bitten
 - [ ] Website-Adresse in die Instagram-Bio eintragen
+- [ ] Schule Baden anschreiben für Wettbewerb / Triathlon
 
 ## Videoideen
 
@@ -23,3 +24,8 @@ Keine Passwörter hier eintragen.
 - [ ] Vorher / nachher: Fortschritt einer Schwimmerin oder eines Schwimmers (nur mit Einverständnis)
 - [ ] Ein Tag im Sommerkurs, hinter den Kulissen (Kinder nur mit Einverständnis der Eltern)
 - [ ] Raffi vs. Annelie: wer ist schneller? (Spass-Rennen)
+- [ ] Livio interviewen
+- [ ] Dome interviewen
+- [ ] Uns interviewen (Raffi & Annelie)
+- [ ] Techniktipps
+- [ ] Eine Stunde für ein Interview
