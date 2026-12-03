@@ -15,6 +15,8 @@ Keine Passwörter hier eintragen.
 - [ ] Google-Unternehmensprofil erstellen und zufriedene Kunden um Bewertungen bitten
 - [ ] Website-Adresse in die Instagram-Bio eintragen
 - [ ] Schule Baden anschreiben für Wettbewerb / Triathlon
+- [ ] Instagram-Gewinnspiel lancieren (z. B. „Gewinne eine Privatlektion: folge uns und markiere zwei Freunde“)
+- [ ] Januar-Challenge starten (Technik-Tipps als Reels, passend zum Vorsatz-Balken)
 
 ## Videoideen
 
