@@ -33,12 +33,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const d = new FormData(form);
     const contact = `${d.get('parent-first-name')} ${d.get('parent-last-name')}`.trim();
     const first = d.getAll('child-first-name[]'), last = d.getAll('child-last-name[]'), age = d.getAll('child-age[]'), level = d.getAll('child-level[]'), previous = d.getAll('child-previous-course[]'), comments = d.getAll('child-comments[]');
-    const lines = ['ANMELDUNG SOMMERKURS KINDER', `Kontakt: ${contact} · ${d.get('email')} · ${d.get('phone')}`];
+    const lines = ['VORMERKUNG SOMMERKURS 2027 (unverbindlich)', `Kontakt: ${contact} · ${d.get('email')} · ${d.get('phone')}`];
     first.forEach((name, i) => lines.push(`Kind ${i + 1}: ${name} ${last[i]}, ${age[i]} Jahre, ${level[i]}` + (previous[i] ? ` · Bisheriger Kurs: ${previous[i]}` : '') + (comments[i] ? ` · Bemerkungen: ${comments[i]}` : '')));
     lines.push('AGB: bestätigt', MVForm.newsletterLine(d));
     MVForm.send({
-      form, status, what: 'deine Anmeldung', type: 'Sommerkurs', name: `${d.get('parent-first-name')}`, replyTo: d.get('email'),
-      subject: `Sommerkurs: ${contact} (${first.length} ${first.length === 1 ? 'Kind' : 'Kinder'})`, lines,
+      form, status, what: 'Ihre Vormerkung', type: 'Sommerkurs',
+      thanks: 'Danke! Ihre Vormerkung ist bei uns angekommen. Sie erhalten gleich eine Bestätigung per E-Mail.', name: `${d.get('parent-first-name')}`, replyTo: d.get('email'),
+      subject: `Vormerkung Sommerkurs 2027: ${contact} (${first.length} ${first.length === 1 ? 'Kind' : 'Kinder'})`, lines,
       fields: {
         'Kontaktperson': contact, 'E-Mail': d.get('email'), 'Telefon': d.get('phone'), 'Anzahl Kinder': first.length,
         'Kinder': lines.filter((l) => l.startsWith('Kind ')).join('\n'), 'AGB': 'bestätigt',

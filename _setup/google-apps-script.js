@@ -19,8 +19,8 @@ const CONFIRM = {
     text: (name) => `Hallo ${name}\n\nDanke für deine Anfrage! Wir melden uns in Kürze per E-Mail mit Terminvorschlägen.\n\nHerzliche Grüsse\nRaffi & Annelie\nMinghetti & Velasco – Schwimmunterricht`
   },
   Sommerkurs: {
-    subject: 'Ihre Anmeldung zum Sommerkurs – Minghetti & Velasco',
-    text: (name) => `Hallo ${name}\n\nVielen Dank für die Anmeldung zum Sommerkurs! Sie erhalten von uns die Rechnung mit den Bankdaten per E-Mail. Der Platz ist nach Zahlungseingang definitiv reserviert.\n\nHerzliche Grüsse\nRaffi & Annelie\nMinghetti & Velasco – Schwimmunterricht`
+    subject: 'Ihre Angaben zum Sommerkurs – Minghetti & Velasco',
+    text: (name) => `Hallo ${name}\n\nVielen Dank für Ihr Interesse an unseren Sommerkursen! Wir haben Ihre Angaben erhalten und melden uns per E-Mail mit allen weiteren Informationen zu den Kursdaten und zur Anmeldung.\n\nHerzliche Grüsse\nRaffi & Annelie\nMinghetti & Velasco – Schwimmunterricht`
   },
   Gutschein: {
     subject: 'Deine Gutschein-Bestellung bei Minghetti & Velasco',
