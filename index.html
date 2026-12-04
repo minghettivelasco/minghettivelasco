@@ -13,6 +13,9 @@
   <script src="offer.js" defer></script>
   <script src="quotes.js" defer></script>
   <script src="baum-schnee.js" defer></script>
+  <link rel="stylesheet" href="formular.css">
+  <script src="formular.js" defer></script>
+  <script src="newsletter.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -187,14 +190,15 @@
     <a href="https://www.instagram.com/minghettivelasco?hvrq=MWMyZHZ6eGVma2lnaw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Minghetti &amp; Velasco auf Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none;line-height:1;">
       <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"></circle></svg>
     </a>
-    <form action="mailto:minghettivelasco56@gmail.com" method="post" enctype="text/plain" style="flex-basis:100%;max-width:480px;">
+    <form id="newsletter-form" style="position:relative;flex-basis:100%;max-width:480px;">
       <label for="newsletter-email" style="display:block;margin-bottom:.5rem;font-weight:700;color:inherit;">Newsletter abonnieren</label>
       <p style="margin:0 0 .75rem;">Trage deine E-Mail-Adresse ein, um unseren Newsletter zu abonnieren.</p>
       <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-        <input id="newsletter-email" type="email" name="E-Mail-Adresse" autocomplete="email" placeholder="deine@email.ch" required style="flex:1 1 220px;min-height:44px;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.5);border-radius:6px;font:inherit;">
+        <input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="deine@email.ch" required style="flex:1 1 220px;min-height:44px;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.5);border-radius:6px;font:inherit;">
         <button type="submit" style="min-height:44px;padding:.65rem 1rem;border:0;border-radius:6px;background:var(--teal-light);color:var(--navy);font:700 .9rem var(--body);cursor:pointer;">Abonnieren</button>
       </div>
-      <small style="display:block;margin-top:.5rem;">Beim Absenden öffnet sich dein E-Mail-Programm. Bitte sende die vorbereitete Nachricht ab, damit wir deine Anmeldung erhalten. Mehr dazu in der <a href="datenschutz.html" style="color:inherit;">Datenschutzerklärung</a>.</small>
+      <p id="newsletter-status" role="status" aria-live="polite" style="margin:.6rem 0 0;color:var(--teal-light);font-weight:700;"></p>
+      <small style="display:block;margin-top:.5rem;">Wir schreiben gelegentlich über Neuigkeiten, Kurse und Angebote. Abmelden ist jederzeit möglich. Mehr dazu in der <a href="datenschutz.html" style="color:inherit;">Datenschutzerklärung</a>.</small>
     </form>
     <p class="footer-legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
     <small>© 2026 Minghetti &amp; Velasco</small>
