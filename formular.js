@@ -83,7 +83,7 @@
       : 'Beim Absenden öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht an uns. Auf der Website wird nichts gespeichert.';
     document.querySelectorAll('.mv-note').forEach(function (el) { el.textContent = note; });
     // Invisible field against spam bots: people never see or fill it.
-    document.querySelectorAll('#adult-form, #gift-form, #registration-form').forEach(function (form) {
+    document.querySelectorAll('#adult-form, #gift-form, #registration-form, #newsletter-form').forEach(function (form) {
       if (form.querySelector('[name="website"]')) return;
       var trap = document.createElement('div');
       trap.setAttribute('aria-hidden', 'true');
