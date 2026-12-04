@@ -52,7 +52,7 @@
     window.MVForm.post(ENDPOINT, JSON.stringify(payload)).then(function () {
       o.form.reset();
       o.form.dispatchEvent(new Event('mv-sent'));
-      if (o.status) o.status.textContent = 'Danke! ' + capital(o.what || 'deine Angaben') + ' ist bei uns angekommen. Du erhältst gleich eine Bestätigung per E-Mail.';
+      if (o.status) o.status.textContent = o.thanks || ('Danke! ' + capital(o.what || 'deine Angaben') + ' ist bei uns angekommen. Du erhältst gleich eine Bestätigung per E-Mail.');
     }, function () {
       if (o.status) o.status.textContent = 'Das Senden hat leider nicht geklappt. Bitte schick uns deine Angaben per E-Mail:';
       fallback(o.form, 'An: ' + TO + '\nBetreff: ' + o.subject + '\n\n' + text);
