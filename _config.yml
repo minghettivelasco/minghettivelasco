@@ -1,0 +1,4 @@
+# Dateien, die GitHub Pages nicht als Seite veröffentlichen soll
+exclude:
+  - CLAUDE.md
+  - README.md
