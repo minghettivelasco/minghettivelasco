@@ -1,0 +1,28 @@
+# Dieses Repository ist öffentlich. Was hier steht, landet nie auf GitHub.
+# Die To-do-Liste liegt privat in Claude Docs (Link in CLAUDE.md).
+
+# To-dos und Notizen
+*todo*
+*TODO*
+*To-do*
+*to-do*
+*notiz*
+*Notiz*
+*notes*
+*Notes*
+
+# Zugangsdaten und Kundendaten
+.env
+.env.*
+*passw*
+*Passw*
+*.key
+*.pem
+*kunden*
+*Kunden*
+*.csv
+*.xlsx
+
+# Systemdateien
+.DS_Store
+Thumbs.db
