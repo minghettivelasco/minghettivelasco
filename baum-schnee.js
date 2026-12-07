@@ -1,6 +1,7 @@
 // Snow effects on the homepage, for every element with data-snow:
 //   data-snow="hover"  -> snows while the mouse is over it (or a few seconds after a tap)
 //   data-snow="always" -> light snow all the time, heavier on hover
+//   data-snow="light"  -> a few flakes all the time, no change on hover (menu bar)
 // With data-snow-kind="bubbles" the same element gets rising bubbles instead of snow.
 // Flakes get a thin teal edge on light backgrounds (data-snow-edge). Off for reduced-motion users.
 document.addEventListener('DOMContentLoaded', () => {
@@ -28,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     new ResizeObserver(resize).observe(host);
 
-    const rate = () => (hovering ? 1.6 : mode === 'always' ? Math.max(0.25, w / 2400) : 0);
+    const rate = () => (mode === 'light' ? w / 14000 : hovering ? 1.6 : mode === 'always' ? Math.max(0.25, w / 2400) : 0);
     const spawn = (n) => {
       for (let i = 0; i < n; i++) {
         flakes.push(bubbles
@@ -83,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     new IntersectionObserver((entries) => {
       visible = entries[0].isIntersecting;
-      if (visible && mode === 'always') run();
+      if (visible && mode !== 'hover') run();
     }).observe(host);
   });
 });
