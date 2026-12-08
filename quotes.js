@@ -2,14 +2,14 @@
 // sets a reading-friendly speed, and pauses a row when it is tapped.
 // The speed (data-speed, pixels per second on a wide screen) is scaled down on narrow
 // screens, so the text crosses a phone screen as slowly, relative to its width, as on a laptop.
+// The waves always move, also with the system setting for reduced motion: the owners chose this
+// deliberately. Tapping or hovering a row still pauses it.
 document.addEventListener('DOMContentLoaded', () => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rows = [];
   document.querySelectorAll('.wave-row').forEach((row) => {
     const track = row.querySelector('ul');
     if (!track) return;
     row.addEventListener('click', () => row.classList.toggle('is-paused'));
-    if (reduce) return;
     [...track.children].forEach((item) => {
       const copy = item.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
