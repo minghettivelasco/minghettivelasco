@@ -31,11 +31,14 @@
 @keyframes quote-run { to { transform:translateX(-50%); } }
 .wave-row:hover > ul,.wave-row:focus-within > ul,.wave-row.is-paused > ul { animation-play-state:paused; }
 @media (max-width:600px) { .wave-row { height:104px; }.wave-row q { font-size:.98rem; }.wave-row li { padding-right:3.5rem; } }
+/* Reduced motion (set in Windows "Animationseffekte" or macOS "Bewegung reduzieren"):
+   still waves, and the quotes as a grid of cards instead of a moving line */
 @media (prefers-reduced-motion:reduce) {
   .wave-row::before,.wave-foot::before,.wave-row > ul { animation:none; }
   .wave-row { height:auto; cursor:auto; }
-  .wave-row > ul { flex-direction:column; align-items:flex-start; gap:.8rem; width:auto; padding:1.6rem 8% 2.2rem; }
-  .wave-row li { flex-wrap:wrap; white-space:normal; padding:0; }
+  .wave-row > ul { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:1rem; align-items:stretch; width:auto; height:auto; padding:1.8rem 8% 2.4rem; }
+  .wave-row li { flex-direction:column; align-items:flex-start; gap:.55rem; padding:1.1rem 1.3rem; border-radius:14px; white-space:normal; background:rgba(255,255,255,.6); }
+  .wave-row--mid li,.wave-row--deep li { background:rgba(255,255,255,.09); }
   .voices-hint { display:none; }
 }
 
@@ -53,4 +56,4 @@
 .wave-row--deep .wave-label { background:var(--teal-light); color:var(--navy); }
 .wave-label:hover strong { text-decoration:underline; text-underline-offset:3px; }
 @media (max-width:600px) { .wave-row--goals li { font-size:1rem; padding-right:2.4rem; }.wave-label { left:12px; padding:.35rem .7rem; border-radius:10px; }.wave-label small { font-size:.58rem; }.wave-label strong { font-size:.88rem; } }
-@media (prefers-reduced-motion:reduce) { .wave-label { position:static; transform:none; margin:1.4rem 0 0 8%; } }
+@media (prefers-reduced-motion:reduce) { .wave-label { position:static; display:inline-flex; transform:none; margin:1.6rem 0 0 8%; }.wave-row--goals > ul { padding-top:1.2rem; }.wave-row--goals li { flex-direction:row; align-items:center; padding:.8rem 1.1rem; } }
