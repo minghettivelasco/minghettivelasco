@@ -3,9 +3,9 @@
 //   #anfrage-triathlon -> preselects "Schwimmen für Triathleten"
 //   #triathlon-paket   -> opens the package window
 // The triathlon package: CHF 130 per month, each extra private lesson CHF 85,
-// each extra training per week + CHF 5 per month.
+// each extra training CHF 5, so one extra training per week = 4 trainings = + CHF 20 per month.
 const TRI = 'Schwimmen für Triathleten';
-const TRI_BASE = 130, TRI_LESSON = 85, TRI_TRAINING = 5;
+const TRI_BASE = 130, TRI_LESSON = 85, TRI_TRAINING = 5, WEEKS_PER_MONTH = 4;
 
 document.addEventListener('DOMContentLoaded', () => {
   // Package window (native <dialog>)
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const extraTrainings = form.querySelector('[name="extra-trainings"]');
   const triTotalEl = form.querySelector('[data-tri-total]');
 
-  const triTotal = () => TRI_BASE + Number(extraLessons.value) * TRI_LESSON + Number(extraTrainings.value) * TRI_TRAINING;
+  const triTotal = () => TRI_BASE + Number(extraLessons.value) * TRI_LESSON + Number(extraTrainings.value) * WEEKS_PER_MONTH * TRI_TRAINING;
   const showTotal = () => { triTotalEl.textContent = `CHF ${triTotal()}`; };
 
   const syncPeople = () => {
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `Angebot: ${offerText}`,
         tri ? `Paket: Grundpaket CHF ${TRI_BASE} pro Monat` : null,
         tri ? `Zusätzliche Privatlektionen pro Monat: ${lessons}${lessons ? ` (+ CHF ${lessons * TRI_LESSON})` : ''}` : null,
-        tri ? `Zusätzliche Trainings pro Woche: ${trainings}${trainings ? ` (+ CHF ${trainings * TRI_TRAINING})` : ''} → ${2 + trainings} Trainings pro Woche` : null,
+        tri ? `Zusätzliche Trainings pro Woche: ${trainings}${trainings ? ` (+ CHF ${trainings * WEEKS_PER_MONTH * TRI_TRAINING}, je CHF ${TRI_TRAINING} pro Training)` : ''} → ${2 + trainings} Trainings pro Woche` : null,
         tri ? `Total pro Monat: CHF ${triTotal()}` : null,
         `Kontakt: ${name} · ${v('email')}${v('phone') ? ' · ' + v('phone') : ''}`,
         `Niveau: ${v('level')}`,
