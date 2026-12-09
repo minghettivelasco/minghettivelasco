@@ -18,7 +18,7 @@
   var RESOLUTIONS = [
     { text: 'Neues Jahr, neuer Vorsatz: endlich richtig crawlen.', button: 'Lektion anfragen', href: 'erwachsene.html' },
     { text: 'Dein Vorsatz für 2027? Wir sorgen dafür, dass er länger hält als bis Februar.', button: 'Jetzt starten', href: 'index.html#angebote' },
-    { text: 'Erster Triathlon 2027? Mach das Schwimmen zu deiner Stärke.', button: 'Coaching anfragen', href: 'erwachsene.html#programs-title' }
+    { text: 'Erster Triathlon 2027? Mach das Schwimmen zu deiner Stärke.', button: 'Paket ansehen', href: 'erwachsene.html#triathlon-paket' }
   ];
   function nextResolution() {
     var i;
