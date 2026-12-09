@@ -64,6 +64,7 @@
 .package-extras li { display:flex; justify-content:space-between; gap:1rem; padding:.8rem 1rem; }
 .package-extras li + li { border-top:1px solid var(--border); }
 .package-extras strong { color:var(--teal); white-space:nowrap; }
+.package-extras small { display:block; margin-top:.15rem; color:var(--muted); font-size:.82rem; }
 .package-compare { margin:1.2rem 0 0; color:var(--muted); font-size:.93rem; }
 .package-reco { margin:1rem 0 1.4rem; padding:1rem 1.1rem; border-left:4px solid var(--teal); border-radius:0 10px 10px 0; background:var(--grey); }
 .package-reco strong { color:var(--navy); }
