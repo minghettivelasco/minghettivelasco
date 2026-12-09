@@ -73,3 +73,17 @@
 .xmas-tree-offer { display:inline-block; padding:.55rem .9rem; border-radius:8px; background:#c81d25; color:#fff!important; font-weight:700; }
 .xmas-tree + .voices { padding-top:2.5rem; }
 @media (max-width:850px) { .xmas-tree { grid-template-columns:1fr; gap:1.2rem; padding:3rem 7% .5rem; }.xmas-tree-art { width:100%; max-width:520px; margin:0 auto; } }
+
+/* Snowball penguin in the Christmas tree section (schneeball.js) */
+.xmas-tree { position:relative; }
+.snow-pingu { position:absolute; z-index:2; right:-3%; bottom:0; width:clamp(76px,17%,132px); padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.snow-pingu svg { display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 6px 6px rgba(13,31,45,.18)); }
+.snow-pingu:focus-visible { outline:3px solid var(--teal); outline-offset:4px; border-radius:12px; }
+.snowball,.snow-bit,.snow-splat { position:absolute; z-index:4; left:0; top:0; pointer-events:none; }
+.snowball { border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff 0 40%,#e3f2f4 65%,#a9d3da); box-shadow:0 0 0 2px rgba(26,122,122,.35),0 6px 12px rgba(13,31,45,.3); }
+.snow-bit { border-radius:50%; background:#fff; box-shadow:0 0 0 1px rgba(26,122,122,.25); }
+.snow-splat { width:0; height:0; }
+.snow-splat::before { content:""; position:absolute; left:-26px; top:-16px; width:52px; height:32px; border-radius:50%; background:#fff; box-shadow:-20px 6px 0 -6px #fff,22px -4px 0 -8px #fff,4px 14px 0 -9px #fff,-6px -14px 0 -10px #fff; opacity:.95; animation:snow-splat 1.5s ease-out forwards; }
+@keyframes snow-splat { 0% { transform:scale(.3); } 15% { transform:scale(1.05); } 60% { opacity:.9; } 100% { transform:scale(1) translateY(10px); opacity:0; } }
+.button.is-hit,h2 .is-hit,.xmas-tree h2 span.is-hit { display:inline-block; animation:hit-wobble .5s ease-out; }
+@keyframes hit-wobble { 0% { transform:none; } 25% { transform:rotate(-4deg) scale(1.04); } 50% { transform:rotate(3deg); } 75% { transform:rotate(-1.5deg); } 100% { transform:none; } }
