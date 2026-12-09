@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1f2d">
-  <meta name="description" content="Private Schwimmlektionen, Kleingruppenkurse und Triathlon-Coaching für Erwachsene bei Minghetti & Velasco.">
+  <meta name="description" content="Private Schwimmlektionen, Kleingruppenkurse und Schwimmtraining für Triathleten bei Minghetti & Velasco.">
   <title>Schwimmkurse für Erwachsene | Minghetti &amp; Velasco</title>
-  <link rel="stylesheet" href="fonts/fonts.css?v=20261211">
-  <link rel="stylesheet" href="style.css?v=20261211">
-  <link rel="stylesheet" href="erwachsene.css?v=20261211">
-  <link rel="stylesheet" href="formular.css?v=20261211">
-  <script src="formular.js?v=20261211" defer></script>
-  <script src="anfrage.js?v=20261211" defer></script>
-  <script src="baum-schnee.js?v=20261211" defer></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261212">
+  <link rel="stylesheet" href="style.css?v=20261212">
+  <link rel="stylesheet" href="erwachsene.css?v=20261212">
+  <link rel="stylesheet" href="formular.css?v=20261212">
+  <script src="formular.js?v=20261212" defer></script>
+  <script src="anfrage.js?v=20261212" defer></script>
+  <script src="baum-schnee.js?v=20261212" defer></script>
 </head>
 <body class="inner-page adult-page">
   <header class="site-header" data-snow="light">
@@ -41,9 +41,30 @@
       <div class="adult-program-bar">
         <article class="adult-program adult-program--private"><span class="adult-program-number">01</span><div><h3>Privat 1:1</h3><p>Individueller Schwimmunterricht, abgestimmt auf dein Niveau und deine Ziele.</p></div></article>
         <article class="adult-program adult-program--group"><span class="adult-program-number">02</span><div><h3>Schwimmen gemeinsam</h3><p>Trainiere mit bis zu vier Personen. Ähnliches Schwimmniveau in der Gruppe empfehlen wir.</p></div></article>
-        <article class="adult-program adult-program--triathlon"><span class="adult-program-number">03</span><div><h3>Triathlon-Coaching</h3><p>Wir schreiben Trainings und coachen Triathletinnen und Triathleten.</p><a href="#anfrage-triathlon">Coaching anfragen →</a></div></article>
+        <article class="adult-program adult-program--triathlon"><span class="adult-program-number">03</span><div><h3>Schwimmen für Triathleten</h3><p>Monatspaket mit Privatlektion, 2 individuellen Trainings pro Woche und persönlicher Begleitung. CHF 130 pro Monat.</p><button class="adult-program-link" type="button" data-open-dialog="triathlon-paket">Paket ansehen →</button></div></article>
       </div>
     </section>
+
+    <dialog class="package-dialog" id="triathlon-paket" aria-labelledby="tri-package-title">
+      <button class="package-close" type="button" data-close-dialog aria-label="Fenster schliessen">×</button>
+      <p class="eyebrow">Monatspaket</p>
+      <h2 id="tri-package-title">Schwimmen für <span>Triathleten</span></h2>
+      <p class="package-lead">Damit du im Wasser effizienter und schneller wirst, ohne einfach nur mehr Längen zu schwimmen.</p>
+      <p class="package-price"><strong>CHF 130</strong> pro Monat<span>Monatlich verlängerbar, keine lange Bindung</span></p>
+      <ol class="package-list">
+        <li><strong>Kennenlernen &amp; Privatlektion 1:1</strong><span>Wir schauen uns deine Technik im Wasser genau an. Du bekommst direkt Feedback und danach eine schriftliche Zusammenfassung mit deinen wichtigsten Baustellen.</span></li>
+        <li><strong>2 individuelle Schwimmtrainings pro Woche</strong><span>Auf dich und dein Niveau abgestimmt. Wir schreiben die Trainings für dich, du schwimmst sie selbständig.</span></li>
+        <li><strong>Wir sind für dich da</strong><span>Fragen oder Feedback zu deinen Trainings? Schreib uns jederzeit.</span></li>
+      </ol>
+      <h3>Nach Bedarf dazubuchen</h3>
+      <ul class="package-extras">
+        <li><span>Jede weitere Privatlektion</span><strong>CHF 85</strong></li>
+        <li><span>Jedes weitere Training pro Woche</span><strong>+ CHF 5 pro Monat</strong></li>
+      </ul>
+      <p class="package-compare">Zum Vergleich: Eine einzelne Privatlektion kostet bei uns CHF 85. Im Paket ist sie bereits enthalten, zusammen mit einem ganzen Monat Training und Begleitung.</p>
+      <p class="package-reco"><strong>Unsere Empfehlung:</strong> Starte mit dem Grundpaket. In der ersten Lektion sehen wir, wo bei dir am meisten Zeit liegt, und richten die Trainings genau darauf aus. Nach dem ersten Monat entscheidest du ganz frei, ob du weitermachst.</p>
+      <a class="button" href="#anfrage-triathlon" data-close-dialog>Paket anfragen</a>
+    </dialog>
 
     <section class="adult-prices" aria-labelledby="adult-prices-title">
       <p class="eyebrow">Transparent &amp; fair</p>
@@ -74,7 +95,7 @@
     <section class="adult-request" id="anfrage" aria-labelledby="anfrage-title">
       <p class="eyebrow">Unverbindlich anfragen</p>
       <h2 id="anfrage-title">Lektion anfragen</h2>
-      <p class="adult-request-intro">Privatlektion, Kleingruppe oder Triathlon-Coaching: Füll das Formular aus, wir melden uns per E-Mail mit Terminvorschlägen.</p>
+      <p class="adult-request-intro">Privatlektion, Kleingruppe oder Schwimmen für Triathleten: Füll das Formular aus, wir melden uns per E-Mail mit Terminvorschlägen.</p>
       <form class="mv-form" id="adult-form">
         <fieldset>
           <legend>Kontakt</legend>
@@ -92,7 +113,7 @@
               <select name="offer" required>
                 <option value="Privatlektion">Privatlektion (1 Person)</option>
                 <option value="Kleingruppe">Kleingruppe (2–4 Personen)</option>
-                <option value="Triathlon-Coaching">Triathlon-Coaching</option>
+                <option value="Schwimmen für Triathleten">Schwimmen für Triathleten (Monatspaket)</option>
               </select>
             </label>
             <label>Anzahl Personen
@@ -107,6 +128,18 @@
                 <option>Wettkampf / Triathlon</option>
               </select>
             </label>
+            <div class="mv-wide tri-package" hidden>
+              <p class="tri-package-base"><strong>Grundpaket CHF 130 pro Monat:</strong> Privatlektion 1:1, 2 individuelle Trainings pro Woche, Begleitung. <button class="tri-package-more" type="button" data-open-dialog="triathlon-paket">Details</button></p>
+              <div class="mv-grid">
+                <label>Zusätzliche Privatlektionen pro Monat
+                  <select name="extra-lessons"><option value="0">Keine</option><option value="1">1 Lektion (+ CHF 85)</option><option value="2">2 Lektionen (+ CHF 170)</option><option value="3">3 Lektionen (+ CHF 255)</option><option value="4">4 Lektionen (+ CHF 340)</option></select>
+                </label>
+                <label>Zusätzliche Trainings pro Woche
+                  <select name="extra-trainings"><option value="0">Keine (2 Trainings pro Woche)</option><option value="1">1 mehr: 3 pro Woche (+ CHF 5)</option><option value="2">2 mehr: 4 pro Woche (+ CHF 10)</option><option value="3">3 mehr: 5 pro Woche (+ CHF 15)</option></select>
+                </label>
+              </div>
+              <p class="tri-package-total" aria-live="polite">Dein Paket: <strong data-tri-total>CHF 130</strong> pro Monat</p>
+            </div>
             <label>Ziel <span class="mv-optional">(optional)</span><input name="goal" placeholder="z. B. Crawl lernen, erster Triathlon"></label>
             <label class="mv-wide">Mögliche Tage und Zeiten<input name="times" placeholder="z. B. Mo und Mi ab 18 Uhr, Sa morgens" required></label>
             <label class="mv-wide">Nachricht <span class="mv-optional">(optional)</span><textarea name="message" rows="3"></textarea></label>
