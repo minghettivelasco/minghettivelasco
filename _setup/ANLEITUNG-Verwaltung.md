@@ -30,15 +30,15 @@ Die URL bleibt gleich, die Website muss nicht geändert werden.
 
 ## So benutzt ihr es
 
-**Kalendertitel** (Trennzeichen · oder - oder , funktionieren alle):
+**Kalendertitel** (Trennzeichen « - » mit Leerzeichen davor und danach):
 
 | Titel | Bedeutung |
 |---|---|
-| `Muster Anna · R` | Lektion von Raffi (R) oder Annelie (A) |
-| `Muster Anna · A · MV-2026-003` | Lektion, wird vom Gutschein abgezogen |
-| `Abgesagt · Muster Anna · R` | zählt nicht |
-| `Abgesagt verrechnet · Muster Anna · R` | zählt trotzdem |
-| `Admin · A` | Admin-Zeit (ab 2027, provisorisch) |
+| `Muster Anna - R` | Lektion von Raffi (R) oder Annelie (A) |
+| `Muster Anna - A - MV-2026-003` | Lektion, wird vom Gutschein abgezogen |
+| `Abgesagt - Muster Anna - R` | zählt nicht |
+| `Abgesagt verrechnet - Muster Anna - R` | zählt trotzdem |
+| `Admin - A` | Admin-Zeit (ab 2027, provisorisch) |
 
 - Ein vergangener Termin ohne «Abgesagt» gilt automatisch als **genommen**.
 - Jeder Termin zählt beim Gutschein als eine Lektion.

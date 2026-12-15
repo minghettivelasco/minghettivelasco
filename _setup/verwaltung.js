@@ -12,12 +12,12 @@
  *   Arbeitsverteilung Raffi/Annelie und Blatt «Übersicht»
  * - Jeden Montag früh: Wochenmail an uns
  *
- * Kalendertitel (Trennzeichen · oder - oder , oder |):
- *   «Muster Anna · R»                     Lektion von Raffi (R) oder Annelie (A)
- *   «Muster Anna · A · MV-2026-003»       Lektion, wird vom Gutschein abgezogen
- *   «Abgesagt · Muster Anna · R»          zählt nicht
- *   «Abgesagt verrechnet · Muster Anna · R»  zählt trotzdem (und wird vom Gutschein abgezogen)
- *   «Admin · A»                           Admin-Zeit
+ * Kalendertitel (Trennzeichen « - » mit Leerzeichen davor und danach; · , | gehen auch):
+ *   «Muster Anna - R»                     Lektion von Raffi (R) oder Annelie (A)
+ *   «Muster Anna - A - MV-2026-003»       Lektion, wird vom Gutschein abgezogen
+ *   «Abgesagt - Muster Anna - R»          zählt nicht
+ *   «Abgesagt verrechnet - Muster Anna - R»  zählt trotzdem (und wird vom Gutschein abgezogen)
+ *   «Admin - A»                           Admin-Zeit
  * Ein vergangener Termin ohne «Abgesagt» gilt automatisch als genommen.
  */
 
