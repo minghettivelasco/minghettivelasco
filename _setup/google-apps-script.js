@@ -62,6 +62,10 @@ function doPost(e) {
       sheet.setFrozenRows(1);
       sheet.appendRow(headers.map((h) => (h in row ? clean(row[h]) : '')));
       markDue(sheet, headers.indexOf('Löschen am') + 1);
+      // Verwaltung (Datei Verwaltung.gs): Gutschein-Nummern, Kundenliste. Ein Fehler dort stoppt die Anmeldung nicht.
+      if (typeof afterSubmission === 'function') {
+        try { afterSubmission(ss, type, fields, now); } catch (err) { console.error('Verwaltung: ' + err); }
+      }
     }
     // 4. Newsletter-Liste pflegen
     if (customer && (fields.Newsletter === 'Ja' || fields.Newsletter === 'Nein')) {
