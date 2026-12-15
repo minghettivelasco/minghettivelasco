@@ -44,7 +44,7 @@ Die URL bleibt gleich, die Website muss nicht geändert werden.
 - Jeder Termin zählt beim Gutschein als eine Lektion.
 - Die Tabelle aktualisiert sich jede Nacht. Sofort: Menü **M&V → Jetzt aktualisieren**.
 
-**Gutscheine:** Bei Zahlungseingang im Register «bezahlt am» eintragen (daraus folgt «gültig bis»: 1 Jahr später), nach dem Versand des PDFs
+**Gutscheine:** Bei Zahlungseingang im Register «bezahlt am» eintragen, nach dem Versand des PDFs
 «ausgestellt am». Alles andere (eingelöst, Rest, Status) rechnet das Script.
 
 **Nicht von Hand ändern:** die Blätter «Lektionen» und «Übersicht». Sie werden jedes Mal neu geschrieben.

@@ -24,7 +24,7 @@
 const KALENDER_NAME = 'M&V Lektionen';
 const SYNC_AB = new Date(2026, 11, 1); // ältere Termine werden nicht eingelesen
 const TZ = 'Europe/Zurich';
-const GUELTIG_MONATE = 12; // Gutscheine gelten 1 Jahr ab Zahlungseingang
+const GUELTIG_MONATE = 12; // «ein Jahr ab Kaufdatum» laut Website
 const SHEETS = { register: 'Gutscheine-Register', kunden: 'Kundenliste', lektionen: 'Lektionen', uebersicht: 'Übersicht' };
 const HEADERS = {
   register: ['Nr.', 'Bestellung (Eingang)', 'Käufer', 'Beschenkte Person', 'Personen', 'Lektionen total', 'davon geschenkt',
@@ -84,11 +84,11 @@ function parseGutscheine(text) {
 function registriereBestellung(ss, eingang, fields) {
   const sheet = ensureSheet(ss, SHEETS.register, HEADERS.register);
   const datum = new Date(eingang);
-  // «gültig bis» und «Personendaten löschen am» setzt registerAktualisieren, sobald «bezahlt am» eingetragen ist
+  const gueltig = addMonths(datum, GUELTIG_MONATE);
   parseGutscheine(fields['Gutscheine']).forEach((g) => {
     const total = g.bezahlt + g.bonus;
     sheet.appendRow([naechsteNummer(sheet, datum.getFullYear()), datum, clean(fields['Käufer'] || ''), clean(g.beschenkt),
-      g.personen, total, g.bonus, g.wert, '', '', '', 0, total, 'bestellt – Zahlung offen', '']);
+      g.personen, total, g.bonus, g.wert, '', '', gueltig, 0, total, 'bestellt – Zahlung offen', addYears(gueltig, KEEP_YEARS)]);
   });
 }
 
@@ -189,23 +189,19 @@ function registerAktualisieren(ss, termine, now) {
   const rows = sheet.getRange(2, 1, last - 1, HEADERS.register.length).getValues();
   const eingeloest = {};
   termine.filter((t) => t.gutschein && zaehlt(t)).forEach((t) => { eingeloest[t.gutschein] = (eingeloest[t.gutschein] || 0) + 1; });
-  // Gültig 1 Jahr ab Zahlungseingang: ohne «bezahlt am» bleibt «gültig bis» leer
-  const gueltig = rows.map((r) => (r[R.bezahlt] instanceof Date ? addMonths(r[R.bezahlt], GUELTIG_MONATE) : ''));
-  const out = rows.map((r, i) => {
+  const out = rows.map((r) => {
     const used = eingeloest[r[R.nr]] || 0;
     const rest = Number(r[R.total]) - used;
     let status = 'bestellt – Zahlung offen';
     if (rest <= 0) status = 'aufgebraucht';
-    else if (gueltig[i] instanceof Date && gueltig[i] < now) status = 'abgelaufen';
+    else if (r[R.gueltig] instanceof Date && r[R.gueltig] < now) status = 'abgelaufen';
     else if (r[R.ausgestellt]) status = 'aktiv';
     else if (r[R.bezahlt]) status = 'bezahlt – noch ausstellen';
     return [used, rest, status];
   });
-  sheet.getRange(2, R.gueltig + 1, out.length, 1).setValues(gueltig.map((g) => [g]));
   sheet.getRange(2, R.eingeloest + 1, out.length, 3).setValues(out);
-  sheet.getRange(2, R.loeschen + 1, out.length, 1).setValues(gueltig.map((g) => [g ? addYears(g, KEEP_YEARS) : '']));
   return rows.map((r, i) => ({ nr: r[R.nr], eingang: r[R.eingang], beschenkt: r[R.beschenkt], total: Number(r[R.total]),
-    wert: Number(r[R.wert]), gueltig: gueltig[i], eingeloest: out[i][0], rest: out[i][1], status: out[i][2] }));
+    wert: Number(r[R.wert]), gueltig: r[R.gueltig], eingeloest: out[i][0], rest: out[i][1], status: out[i][2] }));
 }
 
 function uebersichtSchreiben(ss, termine, gutscheine, now, kalenderGefunden) {
