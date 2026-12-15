@@ -54,6 +54,9 @@ function verwaltungEinrichten() {
   });
   ScriptApp.newTrigger('verwaltungAktualisieren').timeBased().everyDays(1).atHour(2).inTimezone(TZ).create();
   ScriptApp.newTrigger('wochenmail').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).inTimezone(TZ).create();
+  // Jede Änderung im Kalender (neu, geändert, gelöscht) aktualisiert die Tabelle sofort
+  const cal = CalendarApp.getCalendarsByName(KALENDER_NAME)[0];
+  if (cal) ScriptApp.newTrigger('verwaltungAktualisieren').forUserCalendar(cal.getId()).onEventUpdated().create();
   verwaltungAktualisieren();
 }
 
@@ -153,7 +156,14 @@ function parseTitel(titel) {
   return { status, lehrperson, gutschein, art: admin ? 'Admin' : 'Lektion', kunde: rest.join(' · ') };
 }
 
+// Läuft nachts, bei jeder Kalenderänderung und über das Menü M&V. Die Sperre verhindert, dass zwei Läufe gleichzeitig schreiben.
 function verwaltungAktualisieren() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try { return aktualisieren(); } finally { lock.releaseLock(); }
+}
+
+function aktualisieren() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const now = new Date();
   const cal = CalendarApp.getCalendarsByName(KALENDER_NAME)[0];
