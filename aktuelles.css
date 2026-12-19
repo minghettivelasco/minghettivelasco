@@ -48,8 +48,8 @@
 .news-sound[aria-pressed="true"] { background:var(--teal-light); color:var(--navy); }
 .news-play { left:50%; top:50%; transform:translate(-50%,-50%); padding:.7rem 1.2rem; font-size:1rem; }
 .news-sound:hover, .news-play:hover { background:var(--teal); color:var(--white); }
-.news-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.8rem; margin-top:1.6rem; }
+.news-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,260px)); gap:.8rem; margin-top:1.6rem; }
 .news-gallery:empty { display:none; }
 .news-gallery figure { margin:0; }
-.news-gallery img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:10px; }
+.news-gallery img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:10px; }
 .news-gallery figcaption { margin-top:.35rem; color:var(--muted); font-size:.82rem; }
