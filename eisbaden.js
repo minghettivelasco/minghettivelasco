@@ -64,31 +64,46 @@ function bubbleText(txt, x, y, t, t0, t1, size = 64) {
 
 
 const HX = 590, HY = 1450; // ice hole
-function baden(t) {
-  let houses = '';
-  const hs = [[0, 880, 110, 130], [100, 900, 90, 110], [180, 870, 100, 140], [380, 905, 80, 100], [450, 920, 70, 90]];
-  for (const [x, y, w, h] of hs) houses += `<rect x="${x}" y="${y}" width="${w}" height="${1010 - y}" fill="#efe2cc"/><path d="M${x - 8} ${y} L${x + w / 2} ${y - h * 0.6} L${x + w + 8} ${y}Z" fill="#8a4b3a"/><path d="M${x + w / 2} ${y - h * 0.6} L${x + w / 2 - 22} ${y - h * 0.6 + 16} L${x + w / 2 + 22} ${y - h * 0.6 + 16}Z" fill="#fff"/><g fill="#5b7380">${[0, 1].map((k) => `<rect x="${x + 18 + k * (w - 50)}" y="${y + 24}" width="16" height="22"/>`).join('')}</g>`;
-  return `<defs><linearGradient id="eb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc6da"/><stop offset=".7" stop-color="#f3e9dc"/></linearGradient>
-    <linearGradient id="eb-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe7ec"/><stop offset="1" stop-color="#eef8fa"/></linearGradient></defs>
-    <rect width="1080" height="1920" fill="url(#eb-sky)"/><circle cx="160" cy="520" r="70" fill="#fff4d0" opacity=".85"/>
-    <path d="M0 780 Q180 600 420 690 T1080 640 V1010 H0Z" fill="#dbeaec"/>
-    <g fill="#9fb4b8"><path d="M560 640 v-46 h14 v14 h14 v-14 h14 v14 h14 v-14 h14 v60Z"/><rect x="600" y="600" width="80" height="50" opacity=".6"/></g>
-    <g fill="#7f9aa0" opacity=".5">${[120, 180, 720, 800, 880, 960].map((x, i) => `<circle cx="${x}" cy="${700 - (i % 3) * 8}" r="${18 + (i % 2) * 8}"/>`).join('')}</g>
-    ${houses}
-    <rect x="270" y="700" width="72" height="310" fill="#e8d9bf"/><path d="M262 700 L306 600 L350 700Z" fill="#6e3b2e"/><path d="M306 600 L292 632 L320 632Z" fill="#fff"/>
-    <circle cx="306" cy="752" r="22" fill="#fff" stroke="#6e3b2e" stroke-width="5"/><path d="M306 752 V738 M306 752 H316" stroke="#333" stroke-width="3"/>
-    <g><rect x="440" y="975" width="470" height="44" fill="#7b5236"/><g fill="#5e3d27">${Array.from({ length: 12 }, (_, i) => `<rect x="${448 + i * 39}" y="975" width="8" height="44"/>`).join('')}</g>
-      <path d="M425 978 L470 930 H880 L925 978Z" fill="#4a3226"/><path d="M470 930 H880 L890 942 H460Z" fill="#fff"/>
-      <rect x="560" y="1019" width="22" height="50" fill="#9c8a78"/><rect x="760" y="1019" width="22" height="50" fill="#9c8a78"/></g>
-    <g><rect x="880" y="800" width="150" height="260" fill="#f1e6d2"/><path d="M866 800 L955 650 L1044 800Z" fill="#9b3d2e"/><path d="M955 650 L935 684 L975 684Z" fill="#fff"/>
-      <g fill="#5b7380"><rect x="910" y="840" width="18" height="28"/><rect x="980" y="840" width="18" height="28"/><rect x="910" y="910" width="18" height="28"/><rect x="980" y="910" width="18" height="28"/><rect x="945" y="980" width="20" height="34"/></g></g>
-    <path d="M0 1005 Q300 990 540 1010 T1080 1000 V1080 H0Z" fill="#f7fbfb"/>
-    <rect y="1060" width="1080" height="720" fill="url(#eb-ice)"/>
-    <g stroke="#b5d6dd" stroke-width="4" fill="none" opacity=".8"><path d="M80 1200 l90 30 l40 -20 l80 50"/><path d="M760 1180 l60 40 l90 -10"/><path d="M180 1600 l120 -30 l60 30"/><path d="M820 1560 l-70 40 l-100 -10"/></g>
-    <g fill="#fff" opacity=".5"><path d="M140 1120 h260 l-40 20 h-260Z"/><path d="M640 1300 h300 l-40 18 h-300Z"/></g>
-    <path d="M-10 1760 Q300 1720 600 1760 T1090 1750 V1930 H-10Z" fill="#fff"/>
-    <text x="540" y="1110" text-anchor="middle" font-family="Open Sans" font-weight="700" font-size="30" letter-spacing="6" fill="#6f8f98">LIMMAT · BADEN</text>`;
+function baden() {
+  // Night view of Baden in the style of the "Oups" reel: Stadtkirche, Stadtturm, old town, Holzbrücke.
+  seedR(5);
+  let stars = '';
+  for (let k = 0; k < 45; k++) stars += `<circle cx="${(rnd() * 1080).toFixed(0)}" cy="${(570 + rnd() * 300).toFixed(0)}" r="${(1.5 + rnd() * 2.5).toFixed(1)}" fill="#fff" opacity="${(0.4 + rnd() * 0.5).toFixed(2)}"/>`;
+  const win = (x, y, w = 16, h = 22) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${rnd() < 0.6 ? '#ffd98a' : '#5f7480'}"/>`;
+  const house = (x, y, w, wall, roof = '#a4553a') => {
+    let ws = ''; for (let r = 0; r < Math.floor((1050 - y - 30) / 52); r++) for (let c = 0; c < Math.max(1, Math.floor((w - 20) / 34)); c++) ws += win(x + 16 + c * 34, y + 22 + r * 52);
+    const top = y - w * 0.5;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${1060 - y}" fill="${wall}"/>${ws}<path d="M${x - 8} ${y + 2} L${x + w / 2} ${top} L${x + w + 8} ${y + 2}Z" fill="${roof}"/><path d="M${x - 8} ${y + 2} L${x + w / 2} ${top} L${x + w + 8} ${y + 2}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>`;
+  };
+  const pine = (x, y, h) => `<path d="M${x} ${y - h} L${x + h * 0.38} ${y} H${x - h * 0.38}Z" fill="#2f6b4f"/><path d="M${x} ${y - h} L${x + h * 0.17} ${y - h * 0.55} Q${x} ${y - h * 0.48} ${x - h * 0.17} ${y - h * 0.55}Z" fill="#fff"/>`;
+  return `<defs>
+      <linearGradient id="eb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2433"/><stop offset="1" stop-color="#1d4f5f"/></linearGradient>
+      <linearGradient id="eb-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d7de"/><stop offset="1" stop-color="#e2f0f3"/></linearGradient>
+      <radialGradient id="eb-moon"><stop offset=".45" stop-color="#fff3c9" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></radialGradient>
+      <pattern id="eb-tiles" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#b8892f"/><path d="M8 0 L16 8 L8 16 L0 8Z" fill="#8b3a2a"/><circle cx="8" cy="8" r="2" fill="#e6c36a"/></pattern>
+    </defs>
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#eb-sky)"/>${stars}
+    <circle cx="860" cy="690" r="120" fill="url(#eb-moon)"/><circle cx="860" cy="690" r="44" fill="#fff3c9"/>
+    <path d="M0 900 C120 860 220 830 330 850 C460 875 560 820 680 830 C800 840 900 800 1080 820 V1060 H0Z" fill="#24566a"/>
+    <path d="M0 900 C120 860 220 830 330 850 C460 875 560 820 680 830 C800 840 900 800 1080 820" fill="none" stroke="#eaf5f7" stroke-width="9"/>
+    <path d="M110 850 v-40 h14 v12 h14 v-12 h14 v12 h14 v-12 h14 v48Z" fill="#163b4a"/>
+    ${house(0, 930, 100, '#e3d8c4')}${house(250, 905, 96, '#d9cfbd')}${house(330, 950, 86, '#cfc6b6')}${house(600, 925, 90, '#ddd3c1')}${house(680, 955, 80, '#cbc3b4')}
+    <g><rect x="930" y="900" width="150" height="160" fill="#e4dacb"/><path d="M930 900 v-30 h22 v-26 h22 v-26 h22 v-26 h18 v26 h22 v26 h22 v26 h22 v56Z" fill="#e4dacb" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>${win(960, 930)}${win(1000, 930)}${win(1040, 930)}${win(960, 985)}${win(1000, 985)}${win(1040, 985)}${win(1000, 860)}</g>
+    <g><rect x="140" y="760" width="76" height="300" fill="#d3c9b6"/><path d="M134 762 L178 590 L222 762Z" fill="url(#eb-tiles)"/><path d="M134 762 L178 590 L222 762" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/><path d="M178 590 v-26 M170 574 h16" stroke="#e6c36a" stroke-width="4"/>
+      <rect x="164" y="790" width="28" height="44" rx="14" fill="#1d3644"/><circle cx="178" cy="870" r="13" fill="#f3efe6" stroke="#1d3644" stroke-width="4"/><rect x="166" y="910" width="24" height="40" rx="12" fill="#ffd98a"/></g>
+    <g><rect x="512" y="810" width="64" height="250" fill="#d6ccba"/><path d="M500 812 L544 700 L588 812Z" fill="#6e3b4f"/><path d="M544 700 L530 736 L558 736Z" fill="#f3efe6"/><path d="M496 812 l10 -40 l10 40Z M572 812 l10 -40 l10 40Z" fill="#6e3b4f"/><path d="M544 700 v-22" stroke="#6e3b4f" stroke-width="4"/>
+      <circle cx="544" cy="850" r="20" fill="#f3efe6" stroke="#5a4b45" stroke-width="5"/><path d="M544 850 V838 M544 850 H553" stroke="#333" stroke-width="3"/><rect x="534" y="900" width="20" height="30" rx="10" fill="#ffd98a"/></g>
+    <g><path d="M420 1062 Q600 1000 780 1062" fill="none" stroke="#6b4a33" stroke-width="16"/>
+      <rect x="430" y="990" width="340" height="56" fill="#5e3d27"/>${[0, 1, 2, 3, 4, 5].map((k) => `<rect x="${458 + k * 52}" y="1006" width="20" height="16" fill="#ffd98a"/>`).join('')}
+      <path d="M412 994 L450 962 H750 L788 994Z" fill="#9b4a32"/><path d="M412 994 L450 962 H750 L788 994" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></g>
+    ${pine(40, 1058, 70)}${pine(380, 1058, 60)}${pine(820, 1058, 66)}${pine(890, 1058, 52)}
+    <path d="M-10 1046 Q300 1036 540 1050 T1090 1044 V1075 H-10Z" fill="#f4f9fa"/>
+    <rect y="1062" width="1080" height="720" fill="url(#eb-ice)"/>
+    <g stroke="#9fc4cc" stroke-width="4" fill="none" opacity=".8"><path d="M80 1200 l90 30 l40 -20 l80 50"/><path d="M760 1180 l60 40 l90 -10"/><path d="M180 1560 l120 -30 l60 30"/><path d="M820 1540 l-70 40 l-100 -10"/></g>
+    <g fill="#fff" opacity=".45"><path d="M140 1120 h260 l-40 20 h-260Z"/><path d="M640 1300 h300 l-40 18 h-300Z"/></g>
+    <text x="540" y="1110" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="6" fill="#5d8590">LIMMAT · BADEN</text>`;
 }
+
 const hole = () => `<ellipse cx="${HX}" cy="${HY}" rx="130" ry="44" fill="#d9eef2"/><ellipse cx="${HX}" cy="${HY + 4}" rx="114" ry="36" fill="#14505c"/><ellipse cx="${HX}" cy="${HY + 4}" rx="80" ry="20" fill="#1a7a7a" opacity=".5"/>`;
 const holeFront = () => `<path d="M${HX - 130} ${HY} A130 44 0 0 0 ${HX + 130} ${HY} L${HX + 114} ${HY + 4} A114 36 0 0 1 ${HX - 114} ${HY + 4}Z" fill="#d9eef2"/>`;
 
@@ -125,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!svg) return;
   const replay = document.getElementById('eisbaden-replay');
   const bg = svg.querySelector('[data-bg]'), fg = svg.querySelector('[data-fg]');
-  bg.innerHTML = baden(0);
+  bg.innerHTML = baden();
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let start = null, raf = 0;
   const draw = (t) => { fg.innerHTML = scene(t); };
