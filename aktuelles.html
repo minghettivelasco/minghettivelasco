@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1f2d">
-  <meta name="description" content="Aktuelles von Minghetti &amp; Velasco: Eisschwimmen in Baden, ein lockerer Plauschwettkampf und bald Interviews. Gratis, ohne Anmeldung, einfach vorbeikommen und uns kennenlernen.">
+  <meta name="description" content="Aktuelles von Minghetti &amp; Velasco: Eisbaden in Baden am 9. Januar 2027 (gratis, ohne Anmeldung), Plauschwettkampf für Kinder in Würenlos und bald Interviews.">
   <title>Aktuelles | Minghetti &amp; Velasco</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=20261219">
   <link rel="stylesheet" href="style.css?v=20261219">
-  <link rel="stylesheet" href="aktuelles.css?v=20261219">
+  <link rel="stylesheet" href="aktuelles.css?v=20261219b">
   <script src="baum-schnee.js?v=20261219" defer></script>
+  <script src="formular.js?v=20261219" defer></script>
+  <script src="eisbaden.js?v=20261219b" defer></script>
+  <script src="aktuelles.js?v=20261219b" defer></script>
 </head>
 <body class="inner-page">
   <header class="site-header" data-snow="light">
@@ -24,47 +27,45 @@
     <h1>Was läuft <span>bei uns</span></h1>
     <p class="intro">Was bei uns läuft, im Wasser und daneben. Unsere Events sind locker: kein Geld, keine Pflicht, einfach vorbeikommen und uns kennenlernen.</p>
 
-    <article class="news-entry" id="eisschwimmen" aria-labelledby="eisschwimmen-title">
-      <div class="news-meta"><span class="news-tag">Event</span><span>Datum folgt</span></div>
+    <article class="news-entry" id="eisbaden" aria-labelledby="eisbaden-title">
+      <div class="news-meta"><span class="news-tag">Event</span><span>Voraussichtlich Samstag, 9. Januar 2027</span></div>
       <div class="news-body">
         <div class="news-text">
-          <h2 id="eisschwimmen-title">Eisschwimmen in <span>Baden</span></h2>
-          <p>Wir gehen ins kalte Wasser und du kannst einfach mitkommen. Kein Kurs, keine Anmeldung, kein Geld: kurz rein, wieder aufwärmen, etwas Warmes trinken und plaudern. Zuschauen ist genauso willkommen.</p>
+          <h2 id="eisbaden-title">Eisbaden in <span>Baden</span></h2>
+          <p class="news-lead">Lust auf eine kleine Herausforderung? Wir gehen eisbaden und trinken danach Punsch. Willst du uns und andere kennenlernen? Sei herzlich willkommen!</p>
           <dl class="news-facts">
-            <div><dt>Wann</dt><dd>Datum folgt, hier und auf Instagram</dd></div>
+            <div><dt>Wann</dt><dd>Voraussichtlich Sa, 9. Januar 2027, Zeit folgt</dd></div>
             <div><dt>Wo</dt><dd>Baden, Treffpunkt folgt</dd></div>
             <div><dt>Kosten</dt><dd>Gratis</dd></div>
             <div><dt>Anmeldung</dt><dd>Keine nötig, einfach vorbeikommen</dd></div>
           </dl>
-          <p><strong>Mitbringen:</strong> Badesachen, Handtuch, warme Kleider, Mütze und etwas Warmes zum Trinken.</p>
+          <form class="news-vote" id="eisbaden-vote" aria-labelledby="vote-title">
+            <p class="news-vote-title" id="vote-title">Wärst du dabei?</p>
+            <div class="news-vote-buttons"><button class="button" type="submit" name="antwort" value="Ja">Ja, ich bin dabei!</button><button class="button button--outline" type="submit" name="antwort" value="Vielleicht">Vielleicht</button></div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="news-vote-trap">
+            <p class="news-vote-note">Anonym: Wir zählen nur die Antworten, ohne Namen oder E-Mail-Adresse.</p>
+            <p class="news-vote-status" role="status" aria-live="polite"></p>
+          </form>
+          <p><strong>Mitbringen:</strong> Badesachen, Handtuch, warme Kleider und eine Mütze. Zuschauen ist genauso willkommen.</p>
           <p class="news-safety"><strong>Sicherheit:</strong> Nur kurz rein, nie allein und nur so weit, wie es sich gut anfühlt. Wer gesundheitliche Bedenken hat, klärt das vorher mit der Ärztin oder dem Arzt. Mitmachen auf eigene Verantwortung.</p>
-          <div class="news-actions"><a class="button" href="https://www.instagram.com/minghettivelasco/" target="_blank" rel="noopener noreferrer">Datum auf Instagram erfahren</a><a class="button button--outline" href="mailto:minghettivelasco56@gmail.com?subject=Eisschwimmen">Frage per E-Mail</a></div>
+          <div class="news-actions"><a class="button" href="https://www.instagram.com/minghettivelasco/" target="_blank" rel="noopener noreferrer">Treffpunkt auf Instagram erfahren</a><a class="button button--outline" href="mailto:minghettivelasco56@gmail.com?subject=Eisbaden">Frage per E-Mail</a></div>
         </div>
-        <svg class="news-art" viewBox="0 0 220 240" role="img" aria-label="Pinguin mit Badekappe und Schwimmbrille im Eisloch">
-          <ellipse cx="110" cy="200" rx="96" ry="28" fill="#d9eef2"/><ellipse cx="110" cy="203" rx="80" ry="20" fill="#14505c"/>
-          <clipPath id="news-hole"><rect x="0" y="0" width="220" height="204"/><ellipse cx="110" cy="203" rx="80" ry="20"/></clipPath>
-          <g clip-path="url(#news-hole)"><g transform="translate(110 262) scale(1.15)">
-            <ellipse cx="0" cy="-58" rx="46" ry="58" fill="#0d1f2d"/><ellipse cx="0" cy="-40" rx="33" ry="38" fill="#fff"/>
-            <circle cx="-13" cy="-84" r="16" fill="#fff"/><circle cx="13" cy="-84" r="16" fill="#fff"/>
-            <path d="M-22 -82 Q-13 -94 -4 -82 M4 -82 Q13 -94 22 -82" stroke="#0d1f2d" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <ellipse cx="-24" cy="-70" rx="6" ry="4" fill="#f7a8b0"/><ellipse cx="24" cy="-70" rx="6" ry="4" fill="#f7a8b0"/>
-            <path d="M-7 -75 L7 -75 L0 -64Z" fill="#f4a62a" stroke="#f4a62a" stroke-width="3" stroke-linejoin="round"/>
-            <g fill="none" stroke="#22a5a5" stroke-width="4"><circle cx="-13" cy="-85" r="12"/><circle cx="13" cy="-85" r="12"/><path d="M-1 -86 h2 M-25 -86 L-44 -92 M25 -86 L44 -92"/></g>
-            <path d="M-38 -96 C-38 -150 38 -150 38 -96Z" fill="#1a7a7a"/><text x="0" y="-112" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-weight="600" font-size="17" fill="#fff">M&amp;V</text>
-          </g></g>
-          <path d="M14 200 A96 28 0 0 0 206 200 L190 203 A80 20 0 0 1 30 203Z" fill="#d9eef2"/>
-          <g fill="#fff"><circle cx="40" cy="40" r="4"/><circle cx="180" cy="24" r="5"/><circle cx="150" cy="70" r="3"/><circle cx="70" cy="90" r="3"/></g>
-        </svg>
+        <figure class="news-anim">
+          <svg id="eisbaden-scene" viewBox="0 560 1080 1040" role="img" aria-label="Animation: Ein Pinguin rutscht über die zugefrorene Limmat in Baden, zieht Badekappe und Schwimmbrille an, springt ins Eisloch, ruft «Brrr!» und dann «Herrlich!» und steigt mit einem Handtuch wieder heraus.">
+            <g data-bg></g><g data-fg></g>
+          </svg>
+          <button class="news-replay" id="eisbaden-replay" type="button" hidden>Nochmal ansehen ↻</button>
+        </figure>
       </div>
     </article>
 
     <article class="news-entry" id="plauschwettkampf" aria-labelledby="wettkampf-title">
-      <div class="news-meta"><span class="news-tag news-tag--plan">In Planung</span><span>Details folgen</span></div>
+      <div class="news-meta"><span class="news-tag news-tag--plan">In Planung</span><span>Sommer 2027 in Würenlos</span></div>
       <div class="news-text">
-        <h2 id="wettkampf-title">Kleiner <span>Plauschwettkampf</span></h2>
-        <p>Wir planen einen kleinen, lockeren Wettkampf für alle Niveaus: Spass statt Druck, mitmachen statt gewinnen müssen. Eine gute Gelegenheit, uns und andere Schwimmerinnen und Schwimmer kennenzulernen.</p>
-        <p>Welche Disziplin würdest du gerne schwimmen? Schreib uns auf Instagram oder per E-Mail, wir freuen uns über Ideen.</p>
-        <div class="news-actions"><a class="button" href="https://www.instagram.com/minghettivelasco/" target="_blank" rel="noopener noreferrer">Idee auf Instagram schicken</a><a class="button button--outline" href="mailto:minghettivelasco56@gmail.com?subject=Plauschwettkampf">Idee per E-Mail</a></div>
+        <h2 id="wettkampf-title">Plauschwettkampf <span>für Kinder</span></h2>
+        <p>Im Sommer planen wir in Würenlos einen kleinen, lockeren Wettkampf für Kinder: Spass statt Druck, mitmachen statt gewinnen müssen. Datum, Ort und Ablauf sind noch in Planung.</p>
+        <p>Hat dein Kind Lust mitzumachen, oder hast du eine Idee für eine lustige Disziplin? Schreib uns, wir freuen uns.</p>
+        <div class="news-actions"><a class="button" href="https://www.instagram.com/minghettivelasco/" target="_blank" rel="noopener noreferrer">Auf Instagram folgen</a><a class="button button--outline" href="mailto:minghettivelasco56@gmail.com?subject=Plauschwettkampf%20W%C3%BCrenlos">Idee per E-Mail</a></div>
       </div>
     </article>
 
