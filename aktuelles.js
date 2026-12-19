@@ -18,3 +18,26 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   form.addEventListener('mv-sent', () => { if (buttons) buttons.hidden = true; });
 });
+
+// Rückblick video: muted autoplay while visible, "Ton an" toggles sound.
+// Reduced motion: no autoplay, a play button instead.
+document.addEventListener('DOMContentLoaded', () => {
+  const video = document.getElementById('rueckblick-video');
+  if (!video) return;
+  const sound = document.querySelector('.news-sound[data-video="rueckblick-video"]');
+  const playBtn = document.querySelector('.news-play[data-video="rueckblick-video"]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => { if (playBtn) playBtn.hidden = false; }); };
+  if (reduce) { video.loop = false; if (playBtn) playBtn.hidden = false; }
+  else if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) tryPlay(); else video.pause(); }); }, { threshold: 0.3 }).observe(video);
+  } else tryPlay();
+  if (playBtn) playBtn.addEventListener('click', () => { playBtn.hidden = true; video.controls = true; tryPlay(); });
+  video.addEventListener('play', () => { if (playBtn) playBtn.hidden = true; });
+  if (sound) sound.addEventListener('click', () => {
+    video.muted = !video.muted;
+    sound.setAttribute('aria-pressed', String(!video.muted));
+    sound.textContent = video.muted ? 'Ton an' : 'Ton aus';
+    if (!video.muted) tryPlay();
+  });
+});
