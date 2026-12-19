@@ -95,3 +95,11 @@
 .news-teaser h2 span { color:var(--teal); }
 .news-teaser p:not(.eyebrow) { margin:0; color:var(--muted); font-size:1.05rem; }
 .news-teaser .button { margin-top:0; }
+
+/* Hero: Eisbad-Video (18.12.2026) mit Erinnerungs-Pille */
+.hero-media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 60%; }
+.hero-memo { left:1rem; right:auto!important; display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .5rem; max-width:calc(100% - 2rem); backdrop-filter:blur(3px); }
+.hero-memo strong { font-weight:700; }
+.hero-memo span[aria-hidden="true"]:not(.hero-memo-dot) { opacity:.6; }
+.hero-memo-dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--teal-light); }
+@media (max-width:900px) { .hero-memo { top:.8rem; bottom:auto!important; left:.8rem; font-size:.72rem!important; } }

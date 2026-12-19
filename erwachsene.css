@@ -76,3 +76,10 @@
 .tri-package-more { padding:0; border:0; background:none; color:var(--teal); font:700 .92rem var(--body); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .tri-package-total { margin:1rem 0 0; color:var(--navy); font-size:1.05rem; }
 .tri-package-total strong { color:var(--teal); font:600 1.5rem var(--heading); }
+
+/* Kopf mit Foto (Rückenschwimmen) */
+.adult-heading--photo { max-width:none; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:3rem; align-items:center; }
+.adult-photo { position:relative; margin:0; }
+.adult-photo img { display:block; width:100%; height:auto; aspect-ratio:4/3.4; object-fit:cover; object-position:42% 40%; border-radius:12px; }
+.adult-photo figcaption { position:absolute; right:.8rem; bottom:.8rem; padding:.3rem .7rem; border-radius:999px; background:rgba(13,31,45,.72); color:#fff; font-size:.78rem; }
+@media (max-width:850px) { .adult-heading--photo { grid-template-columns:1fr; gap:2rem; } .adult-photo img { aspect-ratio:4/3; } }
