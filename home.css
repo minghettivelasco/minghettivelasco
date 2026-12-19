@@ -87,3 +87,11 @@
 @keyframes snow-splat { 0% { transform:scale(.3); } 15% { transform:scale(1.05); } 60% { opacity:.9; } 100% { transform:scale(1) translateY(10px); opacity:0; } }
 .button.is-hit,h2 .is-hit,.xmas-tree h2 span.is-hit { display:inline-block; animation:hit-wobble .5s ease-out; }
 @keyframes hit-wobble { 0% { transform:none; } 25% { transform:rotate(-4deg) scale(1.04); } 50% { transform:rotate(3deg); } 75% { transform:rotate(-1.5deg); } 100% { transform:none; } }
+
+/* Teaser for the latest entry on aktuelles.html */
+.news-teaser { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem 3rem; padding:3.5rem 8%; background:var(--water); border-top:5px solid var(--teal); }
+.news-teaser-copy { max-width:640px; }
+.news-teaser h2 { margin:0 0 .7rem; color:var(--navy); font-size:clamp(2rem,4.4vw,3.2rem); text-transform:uppercase; }
+.news-teaser h2 span { color:var(--teal); }
+.news-teaser p:not(.eyebrow) { margin:0; color:var(--muted); font-size:1.05rem; }
+.news-teaser .button { margin-top:0; }
