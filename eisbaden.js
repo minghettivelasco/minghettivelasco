@@ -1,6 +1,6 @@
 // Eisbaden animation on aktuelles.html (same scene as the Instagram reel):
 // the penguin slides over the frozen Limmat in Baden, puts on cap and goggles, jumps into the
-// ice hole ("Brrr!", "Herrlich!") and climbs out with a towel. Starts when scrolled into view,
+// ice hole ("Brrr!", "Herrlich!"), climbs out and waves. Starts when scrolled into view,
 // replay button afterwards; still image for reduced motion. Pure SVG, no external files.
 (function () {
 'use strict';
@@ -91,7 +91,6 @@ function baden(t) {
 }
 const hole = () => `<ellipse cx="${HX}" cy="${HY}" rx="130" ry="44" fill="#d9eef2"/><ellipse cx="${HX}" cy="${HY + 4}" rx="114" ry="36" fill="#14505c"/><ellipse cx="${HX}" cy="${HY + 4}" rx="80" ry="20" fill="#1a7a7a" opacity=".5"/>`;
 const holeFront = () => `<path d="M${HX - 130} ${HY} A130 44 0 0 0 ${HX + 130} ${HY} L${HX + 114} ${HY + 4} A114 36 0 0 1 ${HX - 114} ${HY + 4}Z" fill="#d9eef2"/>`;
-const towel = `<path d="M-50 -64 Q0 -48 50 -64 L54 -10 Q0 8 -54 -10Z" fill="${C.red}"/><path d="M-50 -64 Q0 -48 50 -64 L50 -54 Q0 -38 -50 -54Z" fill="#fff"/><text x="0" y="-18" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="26" fill="#fff">M&amp;V</text>`;
 
 const END = 10;
 function scene(t) {
@@ -104,7 +103,7 @@ function scene(t) {
   else if (t < 5.25) { const p = ph(t, 4.6, 5.25); P.hat = 'none'; P.cap = true; P.goggles = true; P.x = lerp(360, HX, p); P.y = lerp(1440, HY + 80, p) - Math.sin(p * Math.PI) * 260; P.rot = lerp(0, 175, eio(p)); P.fl = 80; P.fr = 80; }
   else if (t < 7.6) { clip = true; P.hat = 'none'; P.cap = true; P.goggles = true; P.x = HX + (t < 6.6 ? Math.sin(t * 60) * 4 : 0); P.y = HY + 142 + Math.sin(t * 4) * 8 - eout(ph(t, 5.25, 5.7)) * 10; P.happy = t > 6.6; }
   else if (t < 8.2) { const p = ph(t, 7.6, 8.2); P.hat = 'none'; P.cap = true; P.x = lerp(HX, 360, p); P.y = lerp(HY + 100, 1440, p) - Math.sin(p * Math.PI) * 240; P.rot = lerp(-20, 0, p); P.fl = 60; P.fr = 60; }
-  else { P.hat = 'none'; P.cap = true; P.happy = true; front = towel; P.x = 360; P.fr = 110 + Math.sin(t * 6) * 10; P.fl = 10; }
+  else { P.hat = 'none'; P.cap = true; P.happy = true; P.x = 360; P.fr = 110 + Math.sin(t * 6) * 10; P.fl = 10; }
   P.front = front;
   if (clip) s += `<clipPath id="eb-hc"><rect x="0" y="0" width="1080" height="${HY + 4}"/><ellipse cx="${HX}" cy="${HY + 4}" rx="114" ry="36"/></clipPath><g clip-path="url(#eb-hc)">${peng(P)}</g>${holeFront()}`;
   else if (t >= 5.0 && t < 5.25) s += `<clipPath id="eb-hc2"><rect x="0" y="0" width="1080" height="${HY}"/></clipPath><g clip-path="url(#eb-hc2)">${peng(P)}</g>`;
