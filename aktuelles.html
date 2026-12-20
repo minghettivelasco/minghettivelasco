@@ -8,11 +8,11 @@
   <title>Aktuelles | Minghetti &amp; Velasco</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=20261219">
   <link rel="stylesheet" href="style.css?v=20261219">
-  <link rel="stylesheet" href="aktuelles.css?v=20261219f">
+  <link rel="stylesheet" href="aktuelles.css?v=20261220">
   <script src="baum-schnee.js?v=20261219" defer></script>
   <script src="formular.js?v=20261219" defer></script>
   <script src="eisbaden.js?v=20261219e" defer></script>
-  <script src="aktuelles.js?v=20261219f" defer></script>
+  <script src="aktuelles.js?v=20261220b" defer></script>
 </head>
 <body class="inner-page">
   <header class="site-header" data-snow="light">
@@ -69,11 +69,35 @@
           <p><strong>Nächstes Mal:</strong> Samstag, 9. Januar 2027 in der Limmat in Baden. Gratis, ohne Anmeldung. Zu zweit ist's halb so kalt: Bring jemanden mit.</p>
           <div class="news-actions"><a class="button" href="#eisbaden">Zum nächsten Eisbaden</a></div>
         </div>
-        <figure class="news-video">
-          <video id="rueckblick-video" src="img/aktuelles/eisbaden-2026-12-18.mp4" poster="img/aktuelles/eisbaden-2026-12-18.jpg" width="800" height="1000" muted loop playsinline preload="metadata" aria-label="Video vom Eisbaden am 18. Dezember 2026 beim Oberen Letten in Zürich: ein Mann mit Brille, Mütze und Felljacke lacht nach dem Eisbaden in die Kamera"></video>
-          <button class="news-sound" type="button" aria-pressed="false" data-video="rueckblick-video">Ton an</button>
-          <button class="news-play" type="button" data-video="rueckblick-video" hidden>Video abspielen ▶</button>
-        </figure>
+        <div class="news-carousel" role="region" aria-roledescription="Karussell" aria-label="Videos vom Eisbaden">
+          <div class="news-track">
+          <figure class="news-video news-slide" role="group" aria-roledescription="Folie" aria-label="1 von 4">
+            <video id="rueckblick-video" src="img/aktuelles/eisbaden-2026-12-18.mp4" poster="img/aktuelles/eisbaden-2026-12-18.jpg" width="800" height="1000" muted loop playsinline preload="metadata" aria-label="Video vom Eisbaden am 18. Dezember 2026 beim Oberen Letten in Zürich: ein Mann mit Brille, Mütze und Felljacke lacht nach dem Eisbaden in die Kamera"></video>
+            <button class="news-sound" type="button" aria-pressed="false">Ton an</button>
+            <button class="news-play" type="button" hidden>Video abspielen ▶</button>
+          </figure>
+          <figure class="news-video news-slide" role="group" aria-roledescription="Folie" aria-label="2 von 4">
+            <video src="img/aktuelles/eisbaden-2026-12-18-schwimmen.mp4" poster="img/aktuelles/eisbaden-2026-12-18-schwimmen.jpg" width="800" height="1000" muted loop playsinline preload="none" aria-label="Video: Eine Frau im schwarzen Badeanzug und ein Mann mit Badekappe rennen über den Holzsteg an der Kamera vorbei, danach schwimmen zwei Personen mit Badekappen im Kraul durch die Limmat"></video>
+            <button class="news-sound" type="button" aria-pressed="false">Ton an</button>
+            <button class="news-play" type="button" hidden>Video abspielen ▶</button>
+          </figure>
+          <figure class="news-video news-slide" role="group" aria-roledescription="Folie" aria-label="3 von 4">
+            <video src="img/aktuelles/eisbaden-2026-12-18-sprung.mp4" poster="img/aktuelles/eisbaden-2026-12-18-sprung.jpg" width="800" height="1000" muted loop playsinline preload="none" aria-label="Video: Selfie eines Mannes ohne Shirt auf dem Steg, hinter ihm kommt eine Frau im Badeanzug lachend über den Steg, kurz bevor es ins Wasser geht"></video>
+            <button class="news-sound" type="button" aria-pressed="false">Ton an</button>
+            <button class="news-play" type="button" hidden>Video abspielen ▶</button>
+          </figure>
+          <figure class="news-video news-slide" role="group" aria-roledescription="Folie" aria-label="4 von 4">
+            <video src="img/aktuelles/eisbaden-2026-12-18-packen.mp4" poster="img/aktuelles/eisbaden-2026-12-18-packen.jpg" width="800" height="1000" muted loop playsinline preload="none" aria-label="Video: Frau mit hellblauer Mütze und brauner Teddyjacke packt am Steg ihren Rucksack und lacht in die Kamera"></video>
+            <button class="news-sound" type="button" aria-pressed="false">Ton an</button>
+            <button class="news-play" type="button" hidden>Video abspielen ▶</button>
+          </figure>
+          </div>
+          <div class="news-carousel-nav">
+            <button class="news-prev" type="button" aria-label="Vorheriges Video">‹</button>
+            <span class="news-count" aria-live="polite">1 / 4</span>
+            <button class="news-next" type="button" aria-label="Nächstes Video">›</button>
+          </div>
+        </div>
       </div>
       <div class="news-gallery">
         <figure><img src="img/aktuelles/eisbaden-2026-12-18-steg.jpg" alt="Frau mit langen dunklen Haaren, brauner Teddyjacke und Schal hockt auf dem Holzsteg am Oberen Letten und schaut mit grossen Augen und offenem Lachen in die Kamera, dahinter die Limmat." width="960" height="1200" loading="lazy"><figcaption>Gleich geht's rein!</figcaption></figure>
