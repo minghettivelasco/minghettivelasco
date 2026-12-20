@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const goTo = (i) => {
     current = Math.max(0, Math.min(slides.length - 1, i));
     track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    update();
   };
 
   slides.forEach((slide) => {
@@ -76,15 +77,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sound) sound.addEventListener('click', () => { soundOn = video.muted; setSound(slide, soundOn); if (soundOn) tryPlay(slide); });
   });
 
-  // which slide is in view (swipe or buttons)
-  let raf = 0;
-  track.addEventListener('scroll', () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      if (i !== current) { current = Math.max(0, Math.min(slides.length - 1, i)); update(); }
-    });
-  }, { passive: true });
+  // which slide is in view after a swipe: only evaluated once scrolling has stopped,
+  // so a smooth scroll started by the buttons never jumps back to the old slide
+  let settle = 0;
+  const settled = () => {
+    const i = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    if (i !== current) { current = i; update(); }
+  };
+  track.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(settled, 120); }, { passive: true });
+  if ('onscrollend' in window) track.addEventListener('scrollend', () => { clearTimeout(settle); settled(); });
   if (prev) prev.addEventListener('click', () => goTo(current - 1));
   if (next) next.addEventListener('click', () => goTo(current + 1));
   carousel.addEventListener('keydown', (e) => {
