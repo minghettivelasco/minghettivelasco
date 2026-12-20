@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Rückblick video carousel: only the visible slide plays (muted autoplay while the carousel is on screen),
-// sound is per video and switches off again when you change slides. Reduced motion: no autoplay, a play button.
+// sound stays on when you change slides (still only one video plays at a time). Reduced motion: no autoplay, a play button.
 // Swipe (native scroll-snap), prev/next buttons and arrow keys.
 document.addEventListener('DOMContentLoaded', () => {
   const carousel = document.querySelector('.news-carousel');
@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
   let onScreen = false;
+  let soundOn = false;
 
   const parts = (slide) => ({
     video: slide.querySelector('video'),
@@ -55,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const { video } = parts(slide);
       slide.setAttribute('aria-hidden', String(i !== current));
       slide.inert = i !== current;
-      if (i !== current) { video.pause(); setSound(slide, false); }
+      if (i !== current) { video.pause(); setSound(slide, false); } else setSound(slide, soundOn);
     });
     if (onScreen && !reduce) tryPlay(slides[current]);
     if (count) count.textContent = `${current + 1} / ${slides.length}`;
@@ -72,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (reduce) { video.loop = false; if (play) play.hidden = false; }
     if (play) play.addEventListener('click', () => { play.hidden = true; video.controls = true; tryPlay(slide); });
     video.addEventListener('play', () => { if (play) play.hidden = true; });
-    if (sound) sound.addEventListener('click', () => { setSound(slide, video.muted); if (!video.muted) tryPlay(slide); });
+    if (sound) sound.addEventListener('click', () => { soundOn = video.muted; setSound(slide, soundOn); if (soundOn) tryPlay(slide); });
   });
 
   // which slide is in view (swipe or buttons)
