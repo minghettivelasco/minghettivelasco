@@ -42,6 +42,16 @@
 .news-vote [hidden] { display:none; }
 .news-tag--back { background:var(--navy); }
 .news-video { position:relative; margin:0; }
+.news-carousel { position:relative; min-width:0; }
+.news-track { display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:14px; overscroll-behavior-x:contain; }
+.news-track::-webkit-scrollbar { display:none; }
+.news-slide { flex:0 0 100%; scroll-snap-align:start; scroll-snap-stop:always; }
+.news-carousel-nav { display:flex; align-items:center; justify-content:center; gap:.9rem; margin-top:.7rem; }
+.news-prev, .news-next { width:42px; height:42px; border:1px solid var(--border); border-radius:50%; background:var(--white); color:var(--navy); font:700 1.3rem/1 var(--body); cursor:pointer; }
+.news-prev:hover:not(:disabled), .news-next:hover:not(:disabled) { background:var(--water); }
+.news-prev:disabled, .news-next:disabled { opacity:.35; cursor:default; }
+.news-count { min-width:3.5em; text-align:center; color:var(--muted); font:700 .9rem var(--body); }
+@media (prefers-reduced-motion: reduce) { .news-track { scroll-behavior:auto; } }
 .news-video video { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:14px; background:var(--navy); }
 .news-sound, .news-play { position:absolute; min-height:40px; padding:.45rem .9rem; border:0; border-radius:999px; background:var(--navy); color:var(--white); font:700 .85rem var(--body); cursor:pointer; }
 .news-sound { right:.8rem; bottom:.8rem; }

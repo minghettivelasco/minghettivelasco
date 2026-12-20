@@ -19,25 +19,82 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('mv-sent', () => { if (buttons) buttons.hidden = true; });
 });
 
-// Rückblick video: muted autoplay while visible, "Ton an" toggles sound.
-// Reduced motion: no autoplay, a play button instead.
+// Rückblick video carousel: only the visible slide plays (muted autoplay while the carousel is on screen),
+// sound is per video and switches off again when you change slides. Reduced motion: no autoplay, a play button.
+// Swipe (native scroll-snap), prev/next buttons and arrow keys.
 document.addEventListener('DOMContentLoaded', () => {
-  const video = document.getElementById('rueckblick-video');
-  if (!video) return;
-  const sound = document.querySelector('.news-sound[data-video="rueckblick-video"]');
-  const playBtn = document.querySelector('.news-play[data-video="rueckblick-video"]');
+  const carousel = document.querySelector('.news-carousel');
+  if (!carousel) return;
+  const track = carousel.querySelector('.news-track');
+  const slides = Array.from(carousel.querySelectorAll('.news-slide'));
+  const prev = carousel.querySelector('.news-prev');
+  const next = carousel.querySelector('.news-next');
+  const count = carousel.querySelector('.news-count');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => { if (playBtn) playBtn.hidden = false; }); };
-  if (reduce) { video.loop = false; if (playBtn) playBtn.hidden = false; }
-  else if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) tryPlay(); else video.pause(); }); }, { threshold: 0.3 }).observe(video);
-  } else tryPlay();
-  if (playBtn) playBtn.addEventListener('click', () => { playBtn.hidden = true; video.controls = true; tryPlay(); });
-  video.addEventListener('play', () => { if (playBtn) playBtn.hidden = true; });
-  if (sound) sound.addEventListener('click', () => {
-    video.muted = !video.muted;
-    sound.setAttribute('aria-pressed', String(!video.muted));
-    sound.textContent = video.muted ? 'Ton an' : 'Ton aus';
-    if (!video.muted) tryPlay();
+  let current = 0;
+  let onScreen = false;
+
+  const parts = (slide) => ({
+    video: slide.querySelector('video'),
+    sound: slide.querySelector('.news-sound'),
+    play: slide.querySelector('.news-play')
   });
+  const setSound = (slide, on) => {
+    const { video, sound } = parts(slide);
+    video.muted = !on;
+    if (sound) { sound.setAttribute('aria-pressed', String(on)); sound.textContent = on ? 'Ton aus' : 'Ton an'; }
+  };
+  const tryPlay = (slide) => {
+    const { video, play } = parts(slide);
+    if (video.preload === 'none') video.preload = 'metadata';
+    const p = video.play();
+    if (p && p.catch) p.catch(() => { if (play) play.hidden = false; });
+  };
+  const update = () => {
+    slides.forEach((slide, i) => {
+      const { video } = parts(slide);
+      slide.setAttribute('aria-hidden', String(i !== current));
+      slide.inert = i !== current;
+      if (i !== current) { video.pause(); setSound(slide, false); }
+    });
+    if (onScreen && !reduce) tryPlay(slides[current]);
+    if (count) count.textContent = `${current + 1} / ${slides.length}`;
+    if (prev) prev.disabled = current === 0;
+    if (next) next.disabled = current === slides.length - 1;
+  };
+  const goTo = (i) => {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  slides.forEach((slide) => {
+    const { video, sound, play } = parts(slide);
+    if (reduce) { video.loop = false; if (play) play.hidden = false; }
+    if (play) play.addEventListener('click', () => { play.hidden = true; video.controls = true; tryPlay(slide); });
+    video.addEventListener('play', () => { if (play) play.hidden = true; });
+    if (sound) sound.addEventListener('click', () => { setSound(slide, video.muted); if (!video.muted) tryPlay(slide); });
+  });
+
+  // which slide is in view (swipe or buttons)
+  let raf = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== current) { current = Math.max(0, Math.min(slides.length - 1, i)); update(); }
+    });
+  }, { passive: true });
+  if (prev) prev.addEventListener('click', () => goTo(current - 1));
+  if (next) next.addEventListener('click', () => goTo(current + 1));
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => { onScreen = e.isIntersecting; if (!onScreen) parts(slides[current]).video.pause(); else update(); });
+    }, { threshold: 0.3 }).observe(carousel);
+  } else { onScreen = true; }
+  update();
 });
