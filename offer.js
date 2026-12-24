@@ -5,7 +5,11 @@
   var active = Date.now() < end.getTime();
   // Christmas decoration (e.g. the tree on the homepage) stays until Epiphany.
   // It is visible by default and only removed afterwards, so it never depends on this script.
-  var xmas = Date.now() < new Date('2027-01-07T00:00:00+01:00').getTime();
+  // Elements marked data-after-xmas start hidden and replace the Christmas version from 7 January;
+  // an <img data-after-xmas-src> gets that picture (and data-after-xmas-alt) from then on.
+  // Test link: ?vorsatz also shows the state after Christmas.
+  var testAfter = /[?&]vorsatz\b/.test(location.search);
+  var xmas = !testAfter && Date.now() < new Date('2027-01-07T00:00:00+01:00').getTime();
   window.MV_OFFER = { active: active, perLessons: 5 };
 
   // New year's resolutions: from 7 January to the end of February the homepage strip
@@ -48,7 +52,16 @@
 
   function show() {
     updateStrip();
-    if (!xmas) document.querySelectorAll('[data-xmas]').forEach(function (el) { el.hidden = true; });
+    if (!xmas) {
+      document.querySelectorAll('[data-xmas]').forEach(function (el) { el.hidden = true; });
+      document.querySelectorAll('[data-after-xmas]').forEach(function (el) { el.hidden = false; });
+      document.querySelectorAll('img[data-after-xmas-src]').forEach(function (img) {
+        img.src = img.dataset.afterXmasSrc;
+        if (img.dataset.afterXmasAlt) img.alt = img.dataset.afterXmasAlt;
+        if (img.dataset.afterXmasWidth) img.width = Number(img.dataset.afterXmasWidth);
+        if (img.dataset.afterXmasHeight) img.height = Number(img.dataset.afterXmasHeight);
+      });
+    }
     if (!active) return;
     document.querySelectorAll('[data-offer]').forEach(function (el) { el.hidden = false; });
   }
