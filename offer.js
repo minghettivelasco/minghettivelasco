@@ -10,6 +10,11 @@
   // Test link: ?vorsatz also shows the state after Christmas.
   var testAfter = /[?&]vorsatz\b/.test(location.search);
   var xmas = !testAfter && Date.now() < new Date('2027-01-07T00:00:00+01:00').getTime();
+  // New year (1 to 6 January): the tree (data-until-newyear) makes way for the fireworks (data-newyear).
+  // Test link: ?neujahr shows the fireworks at any time.
+  var testNewYear = /[?&]neujahr\b/.test(location.search);
+  var nowNY = Date.now();
+  var newYear = testNewYear || (nowNY >= new Date('2027-01-01T00:00:00+01:00').getTime() && nowNY < new Date('2027-01-07T00:00:00+01:00').getTime());
   window.MV_OFFER = { active: active, perLessons: 5 };
 
   // New year's resolutions: from 7 January to the end of February the homepage strip
@@ -52,6 +57,8 @@
 
   function show() {
     updateStrip();
+    if (newYear || !xmas) document.querySelectorAll('[data-until-newyear]').forEach(function (el) { el.hidden = true; });
+    if (newYear && !testAfter) document.querySelectorAll('[data-newyear]').forEach(function (el) { el.hidden = false; });
     if (!xmas) {
       document.querySelectorAll('[data-xmas]').forEach(function (el) { el.hidden = true; });
       document.querySelectorAll('[data-after-xmas]').forEach(function (el) { el.hidden = false; });
