@@ -103,3 +103,30 @@
 .hero-memo span[aria-hidden="true"]:not(.hero-memo-dot) { opacity:.6; }
 .hero-memo-dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--teal-light); }
 @media (max-width:900px) { .hero-memo { top:.8rem; bottom:auto!important; left:.8rem; font-size:.72rem!important; } }
+
+/* New year's fireworks (1 to 6 January, replaces the tree; see offer.js and feuerwerk.js) */
+.newyear { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:2.5rem; align-items:center; padding:4rem 8% 3rem; background:var(--navy); color:var(--white); }
+.newyear-art { position:relative; aspect-ratio:1000/712; border-radius:16px; overflow:hidden; cursor:crosshair; background:#0b1a27; }
+.newyear-art canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.ny-pingu { position:absolute; left:4%; bottom:3%; width:26%; height:auto; overflow:visible; transition:transform .2s; }
+.ny-pingu .ny-eyes-happy { display:none; }
+.ny-pingu.is-wow .ny-eyes-open { display:none; }
+.ny-pingu.is-wow .ny-eyes-happy { display:inline; }
+.ny-pingu.is-wow { transform:translateY(-4%) scale(1.03); }
+.ny-pingu .ny-flip-l, .ny-pingu .ny-flip-r { transform-box:view-box; transition:transform .25s; }
+.ny-pingu .ny-flip-l { transform-origin:-40px -84px; }
+.ny-pingu .ny-flip-r { transform-origin:40px -84px; }
+.ny-pingu.is-shrug .ny-flip-l { transform:rotate(55deg); }
+.ny-pingu.is-shrug .ny-flip-r { transform:rotate(-55deg); }
+.ny-spark { animation:ny-spark .35s steps(2) infinite; }
+@keyframes ny-spark { 50% { opacity:.4; } }
+.ny-fizz { position:absolute; transform:translate(-50%,-160%); padding:.2rem .6rem; border-radius:999px; background:#fff; color:var(--navy); font:700 .9rem var(--heading); letter-spacing:.04em; opacity:0; pointer-events:none; }
+.ny-fizz.is-on { animation:ny-fizz 1.4s ease-out; }
+@keyframes ny-fizz { 0% { opacity:0; } 15% { opacity:1; } 75% { opacity:1; } 100% { opacity:0; transform:translate(-50%,-220%); } }
+.newyear .eyebrow { color:var(--teal-light); }
+.newyear h2 { margin:0 0 1rem; font-size:clamp(2.4rem,4.6vw,3.6rem); text-transform:uppercase; }
+.newyear h2 span { color:var(--teal-light); }
+.newyear-copy > p:not(.eyebrow) { max-width:34em; margin:0 0 1rem; color:rgba(255,255,255,.85); }
+.newyear-hint { font-size:.9rem; color:rgba(255,255,255,.65)!important; }
+@media (max-width:850px) { .newyear { grid-template-columns:1fr; gap:1.2rem; padding:3rem 7% 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .ny-spark { animation:none; } .ny-pingu, .ny-pingu .ny-flip-l, .ny-pingu .ny-flip-r { transition:none; } .newyear-art { cursor:default; } .newyear-hint { display:none; } }

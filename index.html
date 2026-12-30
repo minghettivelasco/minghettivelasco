@@ -8,12 +8,13 @@
   <title>Schwimmunterricht mit Wettkampferfahrung | Minghetti &amp; Velasco</title>
   <link rel="stylesheet" href="fonts/fonts.css?v=20261219">
   <link rel="stylesheet" href="style.css?v=20261219">
-  <link rel="stylesheet" href="home.css?v=20261219f">
+  <link rel="stylesheet" href="home.css?v=20261230">
   <link rel="stylesheet" href="waves.css?v=20261219">
-  <script src="offer.js?v=20261224" defer></script>
+  <script src="offer.js?v=20261230" defer></script>
   <script src="quotes.js?v=20261219" defer></script>
   <script src="baum-schnee.js?v=20261219" defer></script>
   <script src="schneeball.js?v=20261219" defer></script>
+  <script src="feuerwerk.js?v=20261230" defer></script>
   <link rel="stylesheet" href="formular.css?v=20261219">
   <script src="formular.js?v=20261219" defer></script>
   <script src="newsletter.js?v=20261219" defer></script>
@@ -140,7 +141,7 @@
         <a class="offer-card offer-card--about" href="ueber-uns.html"><span class="card-number">04</span><h3>Über uns</h3><span class="card-link">Raffaele &amp; Annelie <b aria-hidden="true">↗</b></span></a>
       </div>
     </section>
-    <section class="xmas-tree" aria-labelledby="xmas-tree-title" data-xmas data-snowball>
+    <section class="xmas-tree" aria-labelledby="xmas-tree-title" data-xmas data-until-newyear data-snowball>
       <div class="xmas-tree-art" id="xmas-tree-art" data-snow="hover" data-snow-edge>
         <img src="img/newsletter-baum.jpg" alt="Türkiser Tannenbaum mit Geschenken, vorne das Geschenk «Für dich: Privatlektion Schwimmen»" width="1000" height="712" loading="lazy">
         <canvas aria-hidden="true"></canvas>
@@ -151,6 +152,32 @@
         <p>Ob die ersten Züge, ein sauberer Crawl oder mehr Sicherheit im Wasser: ein Gutschein für eine Privat- oder Gruppenlektion ist ein Geschenk, das bleibt.</p>
         <p class="xmas-tree-offer" data-offer hidden>Bis 23. Dezember: pro 5 Lektionen 1 Lektion geschenkt.</p>
         <a class="button" href="giftkarten.html#bestellformular">Gutschein bestellen</a>
+      </div>
+    </section>
+    <section class="newyear" aria-labelledby="newyear-title" data-newyear hidden>
+      <div class="newyear-art" title="Klick in den Himmel: Rakete zünden">
+        <canvas role="img" aria-label="Feuerwerk über einem nächtlichen Hügel. Ab und zu macht eine Rakete nur pfft, eine grosse Rakete zerplatzt in die Zahl 2027."></canvas>
+        <span class="ny-fizz" aria-hidden="true">pfft …</span>
+        <svg class="ny-pingu" viewBox="-80 -200 160 210" aria-hidden="true">
+          <ellipse cx="-16" cy="-3" rx="15" ry="7" fill="#f4a62a"/><ellipse cx="16" cy="-3" rx="15" ry="7" fill="#f4a62a"/>
+          <ellipse cx="0" cy="-58" rx="46" ry="58" fill="#0d1f2d"/>
+          <path class="ny-flip-l" d="M-40 -84 C-62 -66 -66 -40 -56 -26 C-50 -36 -44 -54 -38 -66Z" fill="#132a3a"/>
+          <g class="ny-flip-r"><path d="M40 -84 C62 -66 66 -40 56 -26 C50 -36 44 -54 38 -66Z" fill="#132a3a"/><path d="M58 -30 L74 -64" stroke="#b9c3c9" stroke-width="3" stroke-linecap="round"/><g class="ny-spark" transform="translate(74 -66)"><path d="M0 -9 V9 M-9 0 H9 M-6 -6 L6 6 M6 -6 L-6 6" stroke="#ffd27a" stroke-width="2.5" stroke-linecap="round"/><circle r="3" fill="#fff"/></g></g>
+          <ellipse cx="0" cy="-40" rx="33" ry="38" fill="#fff"/>
+          <circle cx="-13" cy="-84" r="16" fill="#fff"/><circle cx="13" cy="-84" r="16" fill="#fff"/>
+          <g class="ny-eyes-open"><circle cx="-12" cy="-87" r="6" fill="#0d1f2d"/><circle cx="12" cy="-87" r="6" fill="#0d1f2d"/><circle cx="-10" cy="-89" r="2" fill="#fff"/><circle cx="14" cy="-89" r="2" fill="#fff"/></g>
+          <path class="ny-eyes-happy" d="M-22 -82 Q-13 -94 -4 -82 M4 -82 Q13 -94 22 -82" stroke="#0d1f2d" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-24" cy="-70" rx="6" ry="4" fill="#f7a8b0"/><ellipse cx="24" cy="-70" rx="6" ry="4" fill="#f7a8b0"/>
+          <path d="M-7 -75 L7 -75 L0 -64Z" fill="#f4a62a" stroke="#f4a62a" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-22 -108 L4 -176 L24 -106Z" fill="#22a5a5"/><path d="M-14 -128 L18 -124 M-8 -146 L14 -144" stroke="#f4a62a" stroke-width="6" stroke-linecap="round"/><circle cx="4" cy="-178" r="9" fill="#f4a62a"/>
+        </svg>
+      </div>
+      <div class="newyear-copy">
+        <p class="eyebrow">Gutes neues Jahr</p>
+        <h2 id="newyear-title">Prosit <span>2027</span>!</h2>
+        <p>Danke für ein wunderschönes 2026! Wir freuen uns auf viele Längen mit dir im neuen Jahr.</p>
+        <p class="newyear-hint">Tipp: Klick in den Himmel und zünde deine eigene Rakete.</p>
+        <a class="button" href="erwachsene.html#anfrage">Neujahrsvorsatz starten</a>
       </div>
     </section>
     <section class="news-teaser" aria-labelledby="news-teaser-title">
