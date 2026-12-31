@@ -17,12 +17,12 @@
   var newYear = testNewYear || (nowNY >= new Date('2027-01-01T00:00:00+01:00').getTime() && nowNY < new Date('2027-01-07T00:00:00+01:00').getTime());
   window.MV_OFFER = { active: active, perLessons: 5 };
 
-  // New year's resolutions: from 7 January to the end of February the homepage strip
+  // New year's resolutions: from 1 January to the end of February the homepage strip
   // shows one of three texts (next one on every page load) and bubbles instead of snow.
   var now = Date.now();
   // Test link: index.html?vorsatz shows the resolution strip at any time.
   var testResolutions = /[?&]vorsatz\b/.test(location.search);
-  var resolutions = testResolutions || now >= new Date('2027-01-07T00:00:00+01:00').getTime();
+  var resolutions = testResolutions || now >= new Date('2027-01-01T00:00:00+01:00').getTime();
   var stripOver = now >= new Date('2027-03-01T00:00:00+01:00').getTime();
   var RESOLUTIONS = [
     { text: 'Neues Jahr, neuer Vorsatz: endlich richtig crawlen.', button: 'Lektion anfragen', href: 'erwachsene.html' },
