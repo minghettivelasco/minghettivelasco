@@ -63,3 +63,6 @@
 .news-gallery figure { margin:0; }
 .news-gallery img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:10px; }
 .news-gallery figcaption { margin-top:.35rem; color:var(--muted); font-size:.82rem; }
+.news-place { margin:0 0 1.4rem; }
+.news-place img { display:block; width:100%; max-width:560px; height:auto; border-radius:12px; }
+.news-place figcaption { margin-top:.45rem; color:var(--muted); font-size:.88rem; }
